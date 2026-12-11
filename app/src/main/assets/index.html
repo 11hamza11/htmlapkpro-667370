@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML إلى APK ستوديو PRO — محوّل وحماية تطبيقات أندرويد</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #1e293b;
+      --border: #334155;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #0f2942 0%, #0b1120 45%, #070b14 100%);
+      color: #f1f5f9;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .tab-inactive {
+      background: rgba(30, 41, 59, 0.72);
+      color: #cbd5e1;
+      border: 1px solid rgba(71, 85, 105, 0.5);
+    }
+    .tab-inactive:hover {
+      background: rgba(51, 65, 85, 0.85);
+      color: #ffffff;
+    }
+    .mode-card-active {
+      border-color: #10b981 !important;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 78, 59, 0.25)) !important;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
+    }
+    .phone-frame {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 2px #334155, inset 0 0 0 2px #0f172a;
+    }
+    .phone-portrait { width: 310px; height: 610px; max-width: 100%; }
+    .phone-landscape { width: 480px; height: 295px; max-width: 100%; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .toast-enter { animation: slideUpFade 0.25s ease-out forwards; }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight flex items-center gap-2">
+            <span>HTML إلى APK ستوديو</span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">PRO v3.0</span>
+          </h1>
+          <p class="text-xs text-slate-400">تحويل HTML إلى APK مباشر + قفل أوفلاين ببصمة الجهاز وتشفير AES-256 وECDSA</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnQuickExportApk" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>تصدير مشروع APK</span>
+        </button>
+        <button id="btnShowGuideModal" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition cursor-pointer">
+          كيف يعمل؟
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 py-5">
+
+    <!-- Status Strip -->
+    <div class="mb-5 glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>الحجم:</span>
+          <strong id="statHtmlSize" class="text-white">0 KB</strong>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+          <span>الحزمة:</span>
+          <strong id="statPackageId" class="text-cyan-300 font-mono-code">com.cortex.smarttasks</strong>
+        </span>
+        <span id="statProtectionBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35 font-bold">
+          🛡 وضع الحماية القصوى (AES-256 + ECDSA)
+        </span>
+        <span id="statPkgBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+          ✓ جاهز للبناء
+        </span>
+      </div>
+      <div class="text-xs text-slate-400">
+        جميع المفاتيح والتشفير تُولَّد محلياً داخل متصفحك بخصوصية 100%
+      </div>
+    </div>
+
+    <!-- 2-Column Responsive Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left/Main Config & Code Column (7 cols) -->
+      <section class="lg:col-span-7 space-y-4">
+        <!-- Navigation Tabs (4 Tabs) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-tab="code" class="nav-tab tab-active py-2.5 px-2.5 rounded-xl text-xs sm:text-[13px] transition cursor-pointer flex items-center justify-center gap-1">
+            <span>1. كود HTML</span>
+          </button>
+          <button type="button" data-tab="settings" class="nav-tab tab-inactive py-2.5 px-2.5 rounded-xl text-xs sm:text-[13px] transition cursor-pointer flex items-center justify-center gap-1">
+            <span>2. الهوية والحماية</span>
+          </button>
+          <button type="button" data-tab="export" class="nav-tab tab-inactive py-2.5 px-2.5 rounded-xl text-xs sm:text-[13px] transition cursor-pointer flex items-center justify-center gap-1">
+            <span>3. بناء الـ APK</span>
+          </button>
+          <button type="button" data-tab="decoder" class="nav-tab tab-inactive py-2.5 px-2.5 rounded-xl text-xs sm:text-[13px] transition cursor-pointer flex items-center justify-center gap-1">
+            <span>4. الديكودر 🔑</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: HTML CODE -->
+        <div id="panel-code" class="tab-panel glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white">أدخل كود HTML الخاص بتطبيقك</h2>
+              <p class="text-xs text-slate-400">الصق الكود مباشرة أو ارفع ملف <code class="text-emerald-300">.html</code> جاهز</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="fileHtmlUpload" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold cursor-pointer transition">
+                رفع ملف HTML
+              </label>
+              <input id="fileHtmlUpload" type="file" accept=".html,.htm" class="hidden" />
+              <button id="btnLoadSample" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold cursor-pointer transition">
+                مثال تجريبي
+              </button>
+              <button id="btnClearHtml" type="button" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold cursor-pointer transition">
+                مسح
+              </button>
+            </div>
+          </div>
+
+          <div id="dropZone" class="relative rounded-xl border border-slate-700 bg-slate-950/90 overflow-hidden transition">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-900/90 border-b border-slate-800 text-xs text-slate-400">
+              <span id="editorAssetLabel" class="font-mono-code">assets/app.enc (AES-256-GCM Encrypted)</span>
+              <span id="editorLineCount">0 سطر</span>
+            </div>
+            <textarea id="htmlCodeInput" spellcheck="false" rows="15"
+              placeholder="<!DOCTYPE html>..."
+              class="w-full p-3.5 bg-transparent text-emerald-100 font-mono-code text-xs sm:text-[13px] leading-relaxed focus:outline-none resize-y"></textarea>
+          </div>
+
+          <!-- OPTIONAL FREE TRIAL HTML MODE (FREEMIUM) -->
+          <div class="rounded-xl bg-indigo-950/35 border border-indigo-500/35 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-bold text-indigo-200">
+                <input id="chkEnableTrialMode" type="checkbox" class="accent-indigo-400 w-4 h-4" />
+                <span>إضافة كود HTML للنسخة التجريبية المجانية (اختياري — Freemium)</span>
+              </label>
+              <button id="btnPreviewTrialNow" type="button" class="hidden text-[11px] px-2.5 py-1 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40 font-bold cursor-pointer">
+                معاينة النسخة التجريبية بالمحاكي
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              عند تفعيل هذا الخيار مع <strong>المود 2 (الحماية القصوى)</strong>: يرى المستخدم النسخة التجريبية مع نافذة سؤال <em>«هل تريد الترقية للنسخة المدفوعة؟»</em> عند كل فتح + زر ترقية دائم في الزاوية، بينما يبقى كودك المدفوع بالأعلى <strong>مشفراً بالكامل داخل <code class="font-mono-code text-emerald-300">assets/app.enc</code></strong> ويستحيل الوصول إليه قبل التفعيل، وبعد التفعيل تختفي النسخة التجريبية للأبد!
+            </p>
+            <div id="trialEditorContainer" class="hidden space-y-2.5 pt-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-300">كود HTML للنسخة التجريبية المجانية (<code class="font-mono-code">assets/trial.html</code>)</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <label for="fileTrialHtmlUpload" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/35 text-[11px] font-bold cursor-pointer">
+                    رفع ملف تجريبي
+                  </label>
+                  <input id="fileTrialHtmlUpload" type="file" accept=".html,.htm" class="hidden" />
+                  <button id="btnLoadSampleTrial" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-semibold cursor-pointer">
+                    مثال تجريبي
+                  </button>
+                  <button id="btnClearTrialHtml" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-semibold cursor-pointer">
+                    مسح
+                  </button>
+                </div>
+              </div>
+              <textarea id="trialHtmlCodeInput" spellcheck="false" rows="8"
+                placeholder="الصق هنا كود HTML للنسخة التجريبية المحدودة..."
+                class="w-full p-3 rounded-xl bg-slate-950/90 border border-indigo-500/40 text-indigo-100 font-mono-code text-xs leading-relaxed focus:outline-none resize-y"></textarea>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-300">فحص تلقائي لجاهزية الكود للموبايل</span>
+              <button id="btnApplyMobileFix" type="button" class="text-xs text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">
+                + حقن وسوم الموبايل تلقائياً
+              </button>
+            </div>
+            <div id="codeAuditChips" class="flex flex-wrap gap-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: APP SETTINGS, PROTECTION MODES & ICON STUDIO -->
+        <div id="panel-settings" class="tab-panel hidden glass-card rounded-2xl p-4 sm:p-5 space-y-5">
+
+          <!-- PROTECTION MODE SELECTOR (2 MODES) -->
+          <div>
+            <h2 class="text-base font-bold text-white mb-2.5">وضع الحماية والتشفير (اختر المود)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="btnModeStandard" type="button" class="text-right p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-slate-500 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-extrabold text-white">المود 1: عادي بدون تشفير</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">مجاني / مفتوح</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                  يبني تطبيق أندرويد نظامي يفتح صفحتك فوراً بدون شاشة تفعيل أو تشفير للملف.
+                </p>
+              </button>
+
+              <button id="btnModeProtected" type="button" class="mode-card-active text-right p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-extrabold text-emerald-300">المود 2: الحماية الأوفلاين القصوى 🛡</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">للبيع بالاشتراك</span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  كود جهاز 12 خانة فريد + توقيع ECDSA P-256 + تشفير <code class="font-mono-code text-emerald-200">AES-256-GCM</code> بحيث لا يُفك ملف HTML أبداً بدون رمز تفعيلك!
+                </p>
+              </button>
+            </div>
+
+            <!-- Anti-Screenshot Shield (works in BOTH modes!) -->
+            <div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/35 flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-bold text-amber-200">
+                <input id="chkAntiScreenshot" type="checkbox" checked class="accent-amber-400 w-4 h-4" />
+                <span>درع منع لقطات الشاشة وتسجيل الشاشة (يضيف ملف <code class="font-mono-code text-amber-300">ScreenGuard.java</code> + <code class="font-mono-code text-amber-300">FLAG_SECURE</code>)</span>
+              </label>
+            </div>
+
+            <!-- Pro Protection Customization Box -->
+            <div id="proProtectionConfigBox" class="mt-3 p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/35 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-emerald-300">إعدادات شاشة الترحيب والتفعيل الأوفلاين</span>
+                <button id="btnPreviewLockNow" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-bold cursor-pointer">
+                  معاينة شاشة القفل بالمحاكي
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="inputTelegramUser" class="block text-[11px] font-semibold text-slate-300 mb-1">معرّف التلغرام للتواصل الفوري (بدون @ أو مع @)</label>
+                  <input id="inputTelegramUser" type="text" value="@CortX_Team"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-cyan-300 font-mono-code focus:border-emerald-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="inputWelcomeSubtitle" class="block text-[11px] font-semibold text-slate-300 mb-1">رسالة الترحيب للمشترك</label>
+                  <input id="inputWelcomeSubtitle" type="text" value="أرسل كود جهازك إلى فريق CortX على تلغرام للحصول على رمز التفعيل الخاص بك"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400 border-t border-slate-800">
+                <span>بصمة مفتاح التشفير الحالي: <strong id="keyFingerprintLabel" class="text-emerald-300 font-mono-code">جاري التوليد...</strong></span>
+                <button id="btnRegenerateKeys" type="button" class="text-amber-300 hover:text-amber-200 font-bold cursor-pointer">
+                  ↻ توليد مفاتيح جديدة لهذا التطبيق
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Basic Metadata -->
+          <div class="pt-4 border-t border-slate-800">
+            <h2 class="text-base font-bold text-white mb-3">بيانات التطبيق الأساسية</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="inputAppName" class="block text-xs font-semibold text-slate-300 mb-1">اسم التطبيق (App Name)</label>
+                <input id="inputAppName" type="text" value="مفكرة المهام الذكية"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="inputPackageId" class="block text-xs font-semibold text-slate-300">معرّف الحزمة (تلقائي فريد)</label>
+                  <button id="btnAutoUniqueIds" type="button" class="text-[11px] text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">🎲 توليد رقم جديد</button>
+                </div>
+                <input id="inputPackageId" type="text" value="com.cortex.smarttasks"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-cyan-300 font-mono-code focus:border-emerald-500 focus:outline-none" />
+                <p id="pkgErrorMsg" class="hidden text-[11px] text-rose-400 mt-1">يجب أن يكون بصيغة مثل: com.domain.appname (أحرف إنكليزية صغيرة)</p>
+              </div>
+              <div>
+                <label for="inputVersionName" class="block text-xs font-semibold text-slate-300 mb-1">رقم الإصدار (Version Name)</label>
+                <input id="inputVersionName" type="text" value="1.0.0"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white font-mono-code focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inputVersionCode" class="block text-xs font-semibold text-slate-300 mb-1">كود الإصدار (Version Code)</label>
+                <input id="inputVersionCode" type="number" min="1" value="1"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white font-mono-code focus:border-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme & Orientation -->
+          <div class="pt-4 border-t border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-3">الألوان والاتجاه</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="inputThemeColor" class="block text-xs font-semibold text-slate-300 mb-1">لون شريط الحالة</label>
+                <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                  <input id="inputThemeColor" type="color" value="#0f766e" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0" />
+                  <span id="themeColorHex" class="text-xs font-mono-code text-slate-300">#0f766e</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputBgColor" class="block text-xs font-semibold text-slate-300 mb-1">خلفية شاشة الترحيب</label>
+                <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                  <input id="inputBgColor" type="color" value="#0b1120" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0" />
+                  <span id="bgColorHex" class="text-xs font-mono-code text-slate-300">#0b1120</span>
+                </div>
+              </div>
+              <div>
+                <label for="selectOrientation" class="block text-xs font-semibold text-slate-300 mb-1">اتجاه الشاشة</label>
+                <select id="selectOrientation" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:border-emerald-500 focus:outline-none">
+                  <option value="unspecified">تلقائي (Auto)</option>
+                  <option value="portrait" selected>عمودي (Portrait)</option>
+                  <option value="landscape">أفقي (Landscape)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon Generator Studio -->
+          <div class="pt-4 border-t border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-white">أيقونة التطبيق (توليد تلقائي لكل مقاسات أندرويد)</h3>
+              <label for="fileIconUpload" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-bold cursor-pointer transition">
+                رفع صورة أيقونة (PNG/JPG)
+              </label>
+              <input id="fileIconUpload" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+              <canvas id="iconPreviewCanvas" width="128" height="128" class="w-24 h-24 rounded-2xl shadow-lg border border-slate-700 shrink-0"></canvas>
+              <div class="w-full grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label for="inputIconSymbol" class="block text-[11px] text-slate-400 mb-1">رمز / حرف الأيقونة</label>
+                  <input id="inputIconSymbol" type="text" maxlength="3" value="⚡"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-center text-base text-white focus:border-emerald-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="inputIconGrad1" class="block text-[11px] text-slate-400 mb-1">لون التدرج 1</label>
+                  <input id="inputIconGrad1" type="color" value="#10b981" class="w-full h-9 rounded-lg bg-slate-950 border border-slate-700 p-1 cursor-pointer" />
+                </div>
+                <div>
+                  <label for="inputIconGrad2" class="block text-[11px] text-slate-400 mb-1">لون التدرج 2</label>
+                  <input id="inputIconGrad2" type="color" value="#0284c7" class="w-full h-9 rounded-lg bg-slate-950 border border-slate-700 p-1 cursor-pointer" />
+                </div>
+                <div class="col-span-2 sm:col-span-3 flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                  <span id="iconSourceLabel">المصدر: مولّد الأيقونة المدمج (48px إلى 512px)</span>
+                  <button id="btnResetIcon" type="button" class="text-cyan-400 hover:text-cyan-300 font-semibold cursor-pointer">إعادة للمولّد</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WebView & Permissions -->
+          <div class="pt-4 border-t border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-3">خصائص WebView والصلاحيات</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700">
+                <input id="chkInternet" type="checkbox" checked class="accent-emerald-500 w-4 h-4" />
+                <span>صلاحية الإنترنت (INTERNET)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700">
+                <input id="chkFullscreen" type="checkbox" class="accent-emerald-500 w-4 h-4" />
+                <span>وضع ملء الشاشة (Fullscreen)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700">
+                <input id="chkSmartBack" type="checkbox" checked class="accent-emerald-500 w-4 h-4" />
+                <span>زر الرجوع الذكي داخل الصفحات</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700">
+                <input id="chkZoom" type="checkbox" class="accent-emerald-500 w-4 h-4" />
+                <span>تفعيل التكبير باللمس (Pinch Zoom)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700">
+                <input id="chkCamera" type="checkbox" class="accent-emerald-500 w-4 h-4" />
+                <span>صلاحية الكاميرا (CAMERA)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700">
+                <input id="chkAudio" type="checkbox" class="accent-emerald-500 w-4 h-4" />
+                <span>صلاحية المايكروفون (RECORD_AUDIO)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: EXPORT & BUILD -->
+        <div id="panel-export" class="tab-panel hidden glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white">توليد وتحميل ملف APK جاهز للتثبيت</h2>
+              <p class="text-xs text-slate-400 mt-0.5">يُبنى ملف <code class="text-emerald-300 font-mono-code">.apk</code> ويُنزل مباشرةً على جهازك عبر <code class="font-mono-code text-cyan-300">api.github.com</code> بدون الحاجة لـ VPN.</p>
+            </div>
+            <button id="btnGoToDecoderFromExport" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 font-bold cursor-pointer">
+              🔑 احفظ ملف الديكودر الخاص بك
+            </button>
+          </div>
+
+          <!-- DIRECT CLOUD APK BUILDER (GITHUB REST API - NO VPN DOWNLOAD) -->
+          <div class="rounded-2xl border-2 border-emerald-400/60 bg-gradient-to-br from-emerald-950/60 via-slate-900/95 to-cyan-950/40 p-4 space-y-3.5 shadow-lg shadow-emerald-950/40">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950">بناء وتحميل .apk مباشر بدون VPN</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-white mt-1.5">بناء وتحميل ملف .apk مباشرة بضغطة زر</h3>
+              </div>
+              <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=HTML-to-APK-Studio" target="_blank" rel="noopener noreferrer"
+                class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+                + استخراج GitHub Token مجاني
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputGhToken" class="block text-[11px] font-semibold text-slate-300 mb-1">GitHub Personal Access Token (repo + workflow)</label>
+                <div class="flex gap-1.5">
+                  <input id="inputGhToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-emerald-200 font-mono-code focus:border-emerald-400 focus:outline-none" />
+                  <button id="btnToggleTokenVis" type="button" class="px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 cursor-pointer">إظهار</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="inputGhRepo" class="block text-[11px] font-semibold text-slate-300">اسم المستودع (فريد تلقائياً مع أرقام)</label>
+                  <button id="btnRandomizeRepo" type="button" class="text-[11px] text-cyan-300 hover:text-cyan-200 font-bold cursor-pointer">🎲 اسم جديد</button>
+                </div>
+                <input id="inputGhRepo" type="text" value="my-html-apk-app"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-cyan-300 font-mono-code focus:border-emerald-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                <input id="chkGhPublic" type="checkbox" checked class="accent-emerald-500 w-4 h-4" />
+                <span>مستودع عام (Public)</span>
+              </label>
+              <label class="flex items-center gap-2 text-slate-400 cursor-pointer">
+                <input id="chkSaveToken" type="checkbox" class="accent-emerald-500 w-4 h-4" />
+                <span>حفظ التوكن في متصفحي</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnBuildDirectApk" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-emerald-500/25 flex items-center gap-2">
+                <span>⚡ ابني وحمّل ملف .apk الآن</span>
+              </button>
+              <button id="btnCancelCloudBuild" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-xs font-bold cursor-pointer">
+                إيقاف المتابعة
+              </button>
+            </div>
+
+            <div id="cloudBuildStatusBox" class="hidden rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span id="cloudBuildPhase" class="font-bold text-emerald-300">جاري التحضير...</span>
+                <span id="cloudBuildPercent" class="font-mono-code text-slate-400">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id="cloudBuildBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-500" style="width: 5%;"></div>
+              </div>
+              <div id="cloudBuildLog" class="text-[11px] font-mono-code text-slate-300 max-h-28 overflow-auto space-y-1"></div>
+              <div id="cloudApkResultBox" class="hidden pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2">
+                <button id="btnSaveDirectApkBlob" type="button"
+                  class="hidden px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/25 cursor-pointer">
+                  <span>⬇ تنزيل ملف .apk مباشرة (بدون VPN)</span>
+                </button>
+                <a id="linkDirectApkDownload" href="#" target="_blank" rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 font-bold text-xs transition flex items-center gap-1.5">
+                  <span>رابط GitHub البديل</span>
+                </a>
+                <a id="linkViewActionsRun" href="#" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+                  فتح صفحة البناء
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option 1: Android Gradle + GitHub Actions ZIP -->
+          <div class="rounded-2xl border border-emerald-500/35 bg-slate-900/80 p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-white">1. تحميل مشروع أندرويد الكامل (.zip)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              يتضمن <code class="font-mono-code text-emerald-300">MainActivity.java</code> + <code class="font-mono-code text-amber-300">CryptoVault.java</code> + <code class="font-mono-code text-amber-300">ScreenGuard.java</code> + ملف <code class="font-mono-code text-cyan-300">assets/app.enc</code> المشفر + جميع الأيقونات.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnDownloadAndroidZip" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                تحميل مشروع Android APK (.zip)
+              </button>
+              <button id="btnInspectAndroidFiles" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
+                معاينة ملفات Java المولّدة
+              </button>
+            </div>
+          </div>
+
+          <!-- Option 2: Instant PWA Package -->
+          <div class="rounded-2xl border border-cyan-500/30 bg-slate-900/75 p-4 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-white">2. حزمة PWA / ملف HTML محسّن للموبايل</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnDownloadPwaZip" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                تحميل حزمة PWA (.zip)
+              </button>
+              <button id="btnDownloadSingleHtml" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
+                تحميل HTML محسّن للموبايل
+              </button>
+            </div>
+          </div>
+
+          <!-- Generated File Inspector Box -->
+          <div id="fileInspectorBox" class="hidden rounded-2xl border border-slate-700 bg-slate-950/90 overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-slate-900 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-white">مستعرض الملفات المولّدة:</span>
+                <select id="selectInspectFile" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-emerald-300 font-mono-code focus:outline-none"></select>
+              </div>
+              <button id="btnCopyInspectedFile" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer">
+                نسخ الكود
+              </button>
+            </div>
+            <pre id="inspectedFileContent" class="p-3.5 text-[11px] sm:text-xs text-slate-200 font-mono-code max-h-72 overflow-auto leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <!-- TAB 4: MASTER DECODER / KEYGEN FOR SUBSCRIBERS -->
+        <div id="panel-decoder" class="tab-panel hidden glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">حصري لك فقط — لا تشاركه أبداً!</span>
+              <h2 class="text-base font-extrabold text-white mt-1.5">الديكودر ومولّد رموز التفعيل للمشتركين 🔑</h2>
+              <p class="text-xs text-slate-400 mt-0.5">عندما يراسلك مشترك على <strong class="text-cyan-300 font-mono-code" id="decoderTgHandle">@CortX_Team</strong> ويرسل كود جهازه (12 خانة)، الصقه هنا لتوليد رمز تفعيل خاص بهاتفه فقط.</p>
+            </div>
+          </div>
+
+          <!-- Save / Load Master Key & Export Standalone Keygen -->
+          <div class="rounded-xl bg-slate-900/90 border border-amber-500/35 p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-200">ملف المفاتيح السرية لهذا التطبيق (ضروري جداً!)</span>
+              <span id="decoderKeyFingerprint" class="text-[11px] font-mono-code text-emerald-300">...</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              <strong>مهم:</strong> بعد بناء التطبيق بالوضع المحمي، حمّل <strong>أداة الديكودر المستقلة (.html)</strong> واحفظها على جهازك أو هاتفك لتوليد أكواد لمشتركيك في أي وقت أوفلاين، أو احفظ ملف <code class="font-mono-code text-amber-300">.json</code> لإعادة استيراده هنا لاحقاً.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnDownloadStandaloneKeygen" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                ⬇ تحميل أداة الديكودر المستقلة (.html) لهاتفك
+              </button>
+              <button id="btnExportKeyJson" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold cursor-pointer">
+                حفظ ملف المفاتيح (.json)
+              </button>
+              <label for="fileImportKeyJson" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 text-xs font-bold cursor-pointer">
+                استيراد مفاتيح (.json)
+              </label>
+              <input id="fileImportKeyJson" type="file" accept=".json" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Generate Activation Code for a Buyer -->
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputBuyerDeviceCode" class="block text-xs font-bold text-slate-300 mb-1">كود جهاز المشترك (12 خانة)</label>
+                <input id="inputBuyerDeviceCode" type="text" placeholder="مثال: K7M9-X4P2-Q8R5" value="K7M9-X4P2-Q8R5"
+                  class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-emerald-300 font-mono-code uppercase tracking-wider focus:border-emerald-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="selectLicenseDuration" class="block text-xs font-bold text-slate-300 mb-1">مدة الاشتراك</label>
+                <select id="selectLicenseDuration" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:border-emerald-400 focus:outline-none">
+                  <option value="LIFETIME" selected>مفتوح مدى الحياة (LIFETIME)</option>
+                  <option value="30">30 يوماً (شهر واحد)</option>
+                  <option value="90">90 يوماً (3 أشهر)</option>
+                  <option value="180">180 يوماً (6 أشهر)</option>
+                  <option value="365">365 يوماً (سنة كاملة)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnGenerateActivationCode" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+                🔑 توليد رمز التفعيل الخاص بهذا الجهاز
+              </button>
+              <button id="btnVerifyActivationTest" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold cursor-pointer">
+                ✓ اختبار صحة التوقيع رياضياً
+              </button>
+            </div>
+
+            <div id="generatedCodeBox" class="hidden space-y-2.5 pt-2 border-t border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-300">رمز التفعيل الموقّع (يعمل على هذا الجهاز فقط):</span>
+                <button id="btnCopyActivationCode" type="button" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+                  نسخ الرمز
+                </button>
+              </div>
+              <textarea id="outputActivationCode" readonly rows="3"
+                class="w-full p-2.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-200 font-mono-code text-[11px] break-all focus:outline-none"></textarea>
+              <div class="flex items-center justify-between text-[11px]">
+                <span id="verifyTestBadge" class="text-slate-400">موقّع بـ ECDSA P-256 + مفتاح AES-256 ملفوف ببصمة الجهاز (2000 جولة SHA-256)</span>
+                <button id="btnCopyTelegramReply" type="button" class="text-cyan-300 hover:text-cyan-200 font-bold cursor-pointer">
+                  نسخ رسالة رد جاهزة لتلغرام
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Side: Live Android Phone Emulator (5 cols) -->
+      <aside class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-white">محاكي أندرويد</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">WebView</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="btnPreviewAppMode" type="button" class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold cursor-pointer">التطبيق</button>
+            <button id="btnPreviewLockMode" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 text-[11px] font-bold cursor-pointer">شاشة القفل</button>
+            <button id="btnPreviewTrialMode" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-indigo-300 border border-slate-700 text-[11px] font-bold cursor-pointer">تجريبي</button>
+            <button id="btnPreviewSplashMode" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">الأيقونة</button>
+            <button id="btnToggleRotate" type="button" title="تدوير الشاشة" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+            <button id="btnReloadPreview" type="button" title="إعادة تحميل" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Phone Device -->
+        <div id="phoneFrame" class="phone-frame phone-portrait rounded-[2.2rem] bg-slate-950 p-2.5 flex flex-col overflow-hidden">
+          <!-- Android Status Bar -->
+          <div id="phoneStatusBar" class="h-7 rounded-t-[1.6rem] px-4 flex items-center justify-between text-[11px] font-bold text-white shrink-0 transition-colors" style="background-color: #0f766e;">
+            <span class="font-mono-code">9:41</span>
+            <div class="w-3 h-3 rounded-full bg-slate-950/90 border border-slate-700"></div>
+            <div class="flex items-center gap-1 font-mono-code text-[10px]">
+              <span id="phoneShieldIcon" title="FLAG_SECURE Active">🛡</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <!-- Screen Content -->
+          <div class="relative flex-1 bg-white overflow-hidden">
+            <iframe id="livePreviewFrame" title="معاينة التطبيق" sandbox="allow-scripts allow-forms allow-modals" class="w-full h-full border-0 bg-white"></iframe>
+
+            <!-- Splash / Launcher Preview Overlay -->
+            <div id="splashPreviewOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-colors" style="background-color: #0b1120;">
+              <img id="splashIconImg" alt="أيقونة التطبيق" class="w-24 h-24 rounded-3xl shadow-2xl mb-4 border border-white/10" />
+              <h3 id="splashAppName" class="text-lg font-extrabold text-white">مفكرة المهام الذكية</h3>
+              <p id="splashPkgName" class="text-xs text-slate-400 font-mono-code mt-1">com.cortex.smarttasks</p>
+              <span id="splashVerTag" class="mt-4 text-[11px] px-3 py-1 rounded-full bg-white/10 text-slate-200 font-mono-code">v1.0.0</span>
+            </div>
+          </div>
+
+          <!-- Android Bottom Nav Bar -->
+          <div class="h-8 rounded-b-[1.6rem] bg-slate-950 px-8 flex items-center justify-around text-slate-400 shrink-0">
+            <button id="phoneNavBack" type="button" title="رجوع" class="hover:text-white transition cursor-pointer p-1">◁</button>
+            <button id="phoneNavHome" type="button" title="الرئيسية" class="hover:text-white transition cursor-pointer p-1">◯</button>
+            <button id="phoneNavRecent" type="button" title="تحديث" class="hover:text-white transition cursor-pointer p-1">▢</button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-400 mt-3 text-center">
+          جرّب زر <strong>شاشة القفل</strong> بالأعلى لمشاهدة شاشة التفعيل الأوفلاين ورابط <span class="font-mono-code text-cyan-300">@CortX_Team</span> كما ستظهر للمشترك!
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Guide Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-xl w-full rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-white">كيف يعمل نظام الحماية الأوفلاين (Zero-Leak Architecture)؟</h3>
+        <button id="btnCloseGuide" type="button" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer px-2">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <ol class="list-decimal list-inside space-y-2">
+          <li><strong>تشفير ملف HTML بالكامل:</strong> يُشفَّر كودك بـ <code class="font-mono-code text-emerald-300">AES-256-GCM</code> ويُحفظ داخل التطبيق باسم <code class="font-mono-code text-emerald-300">assets/app.enc</code>. مفتاح فك التشفير <strong>غير موجود داخل الـ APK نهائياً!</strong></li>
+          <li><strong>كود جهاز 12 خانة فريد لا يتكرر:</strong> يقرأ كود الجافا بصمة الهاتف الحقيقية (<code class="font-mono-code">ANDROID_ID</code> + مواصفات العتاد) ويولّد كوداً فريداً من 12 خانة (أحرف وأرقام) مع زر تواصل مباشر معك على <strong class="text-cyan-300">@CortX_Team</strong>.</li>
+          <li><strong>توليد رمز التفعيل أوفلاين من الديكودر:</strong> تلصق كود المشترك في تبويب <strong>4. الديكودر</strong> (أو في ملف الديكودر المستقل على هاتفك)، فيلف مفتاح الـ AES ببصمة ذلك الجهاز (2000 جولة SHA-256) ويوقّعه بمفتاحك الخاص <code class="font-mono-code text-amber-300">ECDSA P-256</code>.</li>
+          <li><strong>مستحيل المشاركة:</strong> إذا أرسل المشترك الـ APK + الرمز لصديقه، تختلف بصمة الجهاز فيرفض التطبيق التوقيع ويعجز رياضياً عن فك تشفير <code class="font-mono-code">app.enc</code>!</li>
+        </ol>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button id="btnCloseGuideFooter" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+          ممتاز، لنبدأ!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. PURE JAVASCRIPT ZIP BUILDER (ZERO DEPENDENCIES, SUPPORTS UTF-8 & BINARY)
+    // =========================================================================
+    const ZipBuilder = (() => {
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[i] = c >>> 0;
+      }
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+      function createZip(files) {
+        const encoder = new TextEncoder();
+        const localParts = [], centralParts = [];
+        let offset = 0;
+        const now = new Date();
+        const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+        const dosDate = (((now.getFullYear() - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+        for (const file of files) {
+          const nameBytes = encoder.encode(file.path);
+          const dataBytes = (file.data instanceof Uint8Array) ? file.data : encoder.encode(String(file.data));
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034B50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, dosTime, true);
+          lv.setUint16(12, dosDate, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          localParts.push(lh, dataBytes);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014B50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, dosTime, true);
+          cv.setUint16(14, dosDate, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralParts.push(ch);
+          offset += lh.length + dataBytes.length;
+        }
+        let centralSize = 0;
+        for (const p of centralParts) centralSize += p.length;
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054B50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+        return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+      }
+      return { createZip };
+    })();
+
+    // =========================================================================
+    // 2. PRO CRYPTO ENGINE (ECDSA P-256 + AES-256-GCM + 2000-ROUND SHA-256)
+    // =========================================================================
+    function bytesToBase64(bytes) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function base64ToBytes(b64) {
+      const clean = b64.replace(/\s+/g, '');
+      const bin = atob(clean);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function bytesToB64Url(bytes) {
+      return bytesToBase64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function b64UrlToBytes(str) {
+      let s = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      return base64ToBytes(s);
+    }
+
+    // Convert WebCrypto raw P-256 signature (64 bytes r||s) -> ASN.1 DER for Android Java SHA256withECDSA
+    function p1363ToDer(sigBytes) {
+      function encodeInt(part) {
+        let i = 0;
+        while (i < part.length - 1 && part[i] === 0) i++;
+        let trimmed = Array.from(part.slice(i));
+        if (trimmed[0] & 0x80) trimmed.unshift(0);
+        return [0x02, trimmed.length, ...trimmed];
+      }
+      const rDer = encodeInt(sigBytes.slice(0, 32));
+      const sDer = encodeInt(sigBytes.slice(32, 64));
+      const body = [...rDer, ...sDer];
+      return new Uint8Array([0x30, body.length, ...body]);
+    }
+
+    // Convert ASN.1 DER -> 64-byte raw P-256 for JS WebCrypto self-test verify
+    function derToP1363(der) {
+      let idx = 2; // skip 0x30, totalLen
+      if (der[idx] !== 0x02) throw new Error('Invalid DER');
+      const rLen = der[idx + 1];
+      let r = der.slice(idx + 2, idx + 2 + rLen);
+      idx = idx + 2 + rLen;
+      if (der[idx] !== 0x02) throw new Error('Invalid DER');
+      const sLen = der[idx + 1];
+      let s = der.slice(idx + 2, idx + 2 + sLen);
+      function pad32(arr) {
+        if (arr.length > 32) arr = arr.slice(arr.length - 32);
+        const out = new Uint8Array(32);
+        out.set(arr, 32 - arr.length);
+        return out;
+      }
+      const res = new Uint8Array(64);
+      res.set(pad32(r), 0);
+      res.set(pad32(s), 32);
+      return res;
+    }
+
+    function concatBytes(a, b) {
+      const out = new Uint8Array(a.length + b.length);
+      out.set(a, 0);
+      out.set(b, a.length);
+      return out;
+    }
+
+    // Exact bit-for-bit match with CryptoVault.java deriveWrapKey (2000 rounds SHA-256)
+    async function deriveWrapKeyJs(deviceCode, pkg, appSalt) {
+      const enc = new TextEncoder();
+      const normCode = deviceCode.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const formatted = normCode.length === 12
+        ? `${normCode.slice(0,4)}-${normCode.slice(4,8)}-${normCode.slice(8,12)}`
+        : deviceCode.toUpperCase().trim();
+      let h = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(`CX-WRAP-V1|${formatted}|${pkg}|${appSalt}`)));
+      for (let i = 0; i < 2000; i++) {
+        const suffix = enc.encode(`|${i}|${formatted}`);
+        h = new Uint8Array(await crypto.subtle.digest('SHA-256', concatBytes(h, suffix)));
+      }
+      return { wrapKey: h, formattedCode: formatted };
+    }
+
+    async function generateMasterCryptoBundle() {
+      if (!window.crypto || !window.crypto.subtle) {
+        const rand = (n) => {
+          const b = new Uint8Array(n);
+          if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+          else for (let i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256);
+          return b;
+        };
+        const saltHex = Array.from(rand(16)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return {
+          pubKeySpkiB64: '',
+          privKeyPkcs8B64: '',
+          aesKeyB64: bytesToBase64(rand(32)),
+          appSalt: saltHex,
+          fingerprint: 'HTTPS-REQ',
+          needsHttps: true
+        };
+      }
+      const kp = await crypto.subtle.generateKey(
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        true,
+        ['sign', 'verify']
+      );
+      const spki = new Uint8Array(await crypto.subtle.exportKey('spki', kp.publicKey));
+      const pkcs8 = new Uint8Array(await crypto.subtle.exportKey('pkcs8', kp.privateKey));
+      const aesRaw = crypto.getRandomValues(new Uint8Array(32)); // 256-bit content key
+      const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+      const saltHex = Array.from(saltBytes).map(b => b.toString(16).padStart(2, '0')).join('');
+      const fpHash = new Uint8Array(await crypto.subtle.digest('SHA-256', spki));
+      const fingerprint = Array.from(fpHash.slice(0, 6)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+      return {
+        pubKeySpkiB64: bytesToBase64(spki),
+        privKeyPkcs8B64: bytesToBase64(pkcs8),
+        aesKeyB64: bytesToBase64(aesRaw),
+        appSalt: saltHex,
+        fingerprint
+      };
+    }
+
+    async function encryptHtmlAesGcm(htmlText, aesKeyB64) {
+      const keyBytes = base64ToBytes(aesKeyB64);
+      const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['encrypt']);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const plain = new TextEncoder().encode(htmlText);
+      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, tagLength: 128 }, cryptoKey, plain));
+      return concatBytes(iv, cipher); // [12-byte IV || ciphertext || 16-byte GCM tag]
+    }
+
+    async function signActivationToken(deviceCode, expiryStr, pkg, cryptoBundle) {
+      const { wrapKey, formattedCode } = await deriveWrapKeyJs(deviceCode, pkg, cryptoBundle.appSalt);
+      const kHtml = base64ToBytes(cryptoBundle.aesKeyB64);
+      const wrapped = new Uint8Array(32);
+      for (let i = 0; i < 32; i++) wrapped[i] = kHtml[i] ^ wrapKey[i];
+      const wrappedB64Url = bytesToB64Url(wrapped);
+
+      const signedMsg = `CX1|${formattedCode}|${pkg}|${expiryStr}|${wrappedB64Url}`;
+      const privKey = await crypto.subtle.importKey(
+        'pkcs8',
+        base64ToBytes(cryptoBundle.privKeyPkcs8B64),
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        false,
+        ['sign']
+      );
+      const rawSig = new Uint8Array(await crypto.subtle.sign(
+        { name: 'ECDSA', hash: 'SHA-256' },
+        privKey,
+        new TextEncoder().encode(signedMsg)
+      ));
+      const derSig = p1363ToDer(rawSig);
+      const sigB64Url = bytesToB64Url(derSig);
+      return {
+        token: `CX1.${expiryStr}.${wrappedB64Url}.${sigB64Url}`,
+        formattedCode
+      };
+    }
+
+    async function verifyActivationTokenJs(token, deviceCode, pkg, cryptoBundle) {
+      const parts = token.trim().split('.');
+      if (parts.length !== 4 || parts[0] !== 'CX1') return { ok: false, reason: 'صيغة الرمز غير صحيحة' };
+      const [, expiryStr, wrappedB64Url, sigB64Url] = parts;
+      const { formattedCode } = await deriveWrapKeyJs(deviceCode, pkg, cryptoBundle.appSalt);
+      const signedMsg = `CX1|${formattedCode}|${pkg}|${expiryStr}|${wrappedB64Url}`;
+      const pubKey = await crypto.subtle.importKey(
+        'spki',
+        base64ToBytes(cryptoBundle.pubKeySpkiB64),
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        false,
+        ['verify']
+      );
+      const rawSig = derToP1363(b64UrlToBytes(sigB64Url));
+      const valid = await crypto.subtle.verify(
+        { name: 'ECDSA', hash: 'SHA-256' },
+        pubKey,
+        rawSig,
+        new TextEncoder().encode(signedMsg)
+      );
+      return { ok: valid, reason: valid ? `التوقيع صحيح ومطابق تماماً للجهاز ${formattedCode}!` : 'التوقيع مرفوض أو مخصص لجهاز آخر!' };
+    }
+
+    // =========================================================================
+    // 3. SAMPLE HTML APP & STATE
+    // =========================================================================
+    const SAMPLE_HTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مفكرة المهام الذكية</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; padding: 18px; }
+    .hero { background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; padding: 20px; border-radius: 18px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(15,118,110,0.22); }
+    .hero h1 { margin: 0 0 6px; font-size: 20px; }
+    .hero p { margin: 0; opacity: 0.9; font-size: 13px; }
+    .row { display: flex; gap: 8px; margin-bottom: 14px; }
+    input { flex: 1; padding: 11px 14px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { background: #0f766e; color: #fff; border: 0; padding: 11px 16px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+    .task { background: #fff; padding: 12px 14px; border-radius: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
+    .done { text-decoration: line-through; opacity: 0.55; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>مرحباً في تطبيقك المحمي!</h1>
+    <p>يعمل هذا المحتوى 100% أوفلاين ولا يُفك تشفيره إلا بعد التفعيل.</p>
+  </div>
+  <div class="row">
+    <input id="tInput" placeholder="اكتب مهمة جديدة..." />
+    <button onclick="addTask()">إضافة</button>
+  </div>
+  <div id="list"></div>
+  <script>
+    const tasks = [{ text: 'تخصيص اسم وأيقونة التطبيق', done: true }, { text: 'تفعيل الحماية الأوفلاين وبناء الـ APK', done: false }];
+    function render() {
+      document.getElementById('list').innerHTML = tasks.map((t, i) =>
+        '<div class="task" onclick="toggle(' + i + ')"><span class="' + (t.done ? 'done' : '') + '">' + t.text + '</span><span>' + (t.done ? '✅' : '⬜') + '</span></div>'
+      ).join('');
+    }
+    function addTask() {
+      const inp = document.getElementById('tInput');
+      if (!inp.value.trim()) return;
+      tasks.unshift({ text: inp.value.trim(), done: false });
+      inp.value = '';
+      render();
+    }
+    function toggle(i) { tasks[i].done = !tasks[i].done; render(); }
+    render();
+  <\/script>
+</body>
+</html>`;
+
+    const SAMPLE_TRIAL_HTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النسخة التجريبية المجانية</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; padding: 18px; padding-bottom: 84px; }
+    .banner { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; padding: 18px; border-radius: 18px; margin-bottom: 14px; }
+    .banner h1 { margin: 0 0 6px; font-size: 18px; }
+    .banner p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .locked { opacity: 0.6; border-style: dashed; background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>مرحباً في النسخة التجريبية المجانية</h1>
+    <p>هذه نسخة محدودة للاستعراض فقط — النسخة الكاملة مشفرة بالكامل وتُفتح فور الترقية.</p>
+  </div>
+  <div class="card"><strong>✅ القسم الأول (متاح مجاناً)</strong><p style="margin:6px 0 0;font-size:13px;color:#475569;">يمكنك تجربة واجهة التطبيق وسرعته هنا بدون إنترنت.</p></div>
+  <div class="card locked"><strong>🔒 الأقسام المتقدمة والمحتوى الكامل</strong><p style="margin:6px 0 0;font-size:13px;color:#64748b;">متاحة فقط بعد الترقية للنسخة المدفوعة عبر الزر في الزاوية.</p></div>
+</body>
+</html>`;
+
+    const state = {
+      activeTab: 'code',
+      protectionMode: 'protected', // 'standard' | 'protected'
+      enableTrialMode: false,
+      trialHtmlCode: SAMPLE_TRIAL_HTML,
+      antiScreenshot: true,
+      telegramHandle: '@CortX_Team',
+      welcomeSubtitle: 'أرسل كود جهازك إلى فريق CortX على تلغرام للحصول على رمز التفعيل الخاص بك',
+      cryptoBundle: null,
+      htmlCode: SAMPLE_HTML,
+      appName: 'مفكرة المهام الذكية',
+      packageId: 'com.cortex.smarttasks',
+      versionName: '1.0.0',
+      versionCode: 1,
+      themeColor: '#0f766e',
+      bgColor: '#0b1120',
+      orientation: 'portrait',
+      iconSymbol: '⚡',
+      iconGrad1: '#10b981',
+      iconGrad2: '#0284c7',
+      uploadedIconImage: null,
+      permissions: {
+        internet: true,
+        fullscreen: false,
+        smartBack: true,
+        zoom: false,
+        camera: false,
+        audio: false
+      },
+      previewMode: 'app', // 'app' | 'lock' | 'splash'
+      isLandscapePreview: false
+    };
+
+    // =========================================================================
+    // 4. DOM REFERENCES
+    // =========================================================================
+    const els = {
+      htmlCodeInput: document.getElementById('htmlCodeInput'),
+      editorLineCount: document.getElementById('editorLineCount'),
+      editorAssetLabel: document.getElementById('editorAssetLabel'),
+      statHtmlSize: document.getElementById('statHtmlSize'),
+      statPackageId: document.getElementById('statPackageId'),
+      statProtectionBadge: document.getElementById('statProtectionBadge'),
+      statPkgBadge: document.getElementById('statPkgBadge'),
+      codeAuditChips: document.getElementById('codeAuditChips'),
+      chkEnableTrialMode: document.getElementById('chkEnableTrialMode'),
+      trialEditorContainer: document.getElementById('trialEditorContainer'),
+      trialHtmlCodeInput: document.getElementById('trialHtmlCodeInput'),
+      btnPreviewTrialNow: document.getElementById('btnPreviewTrialNow'),
+      btnModeStandard: document.getElementById('btnModeStandard'),
+      btnModeProtected: document.getElementById('btnModeProtected'),
+      chkAntiScreenshot: document.getElementById('chkAntiScreenshot'),
+      proProtectionConfigBox: document.getElementById('proProtectionConfigBox'),
+      inputTelegramUser: document.getElementById('inputTelegramUser'),
+      inputWelcomeSubtitle: document.getElementById('inputWelcomeSubtitle'),
+      keyFingerprintLabel: document.getElementById('keyFingerprintLabel'),
+      decoderKeyFingerprint: document.getElementById('decoderKeyFingerprint'),
+      decoderTgHandle: document.getElementById('decoderTgHandle'),
+      inputAppName: document.getElementById('inputAppName'),
+      inputPackageId: document.getElementById('inputPackageId'),
+      pkgErrorMsg: document.getElementById('pkgErrorMsg'),
+      inputVersionName: document.getElementById('inputVersionName'),
+      inputVersionCode: document.getElementById('inputVersionCode'),
+      inputThemeColor: document.getElementById('inputThemeColor'),
+      themeColorHex: document.getElementById('themeColorHex'),
+      inputBgColor: document.getElementById('inputBgColor'),
+      bgColorHex: document.getElementById('bgColorHex'),
+      selectOrientation: document.getElementById('selectOrientation'),
+      iconPreviewCanvas: document.getElementById('iconPreviewCanvas'),
+      inputIconSymbol: document.getElementById('inputIconSymbol'),
+      inputIconGrad1: document.getElementById('inputIconGrad1'),
+      inputIconGrad2: document.getElementById('inputIconGrad2'),
+      iconSourceLabel: document.getElementById('iconSourceLabel'),
+      chkInternet: document.getElementById('chkInternet'),
+      chkFullscreen: document.getElementById('chkFullscreen'),
+      chkSmartBack: document.getElementById('chkSmartBack'),
+      chkZoom: document.getElementById('chkZoom'),
+      chkCamera: document.getElementById('chkCamera'),
+      chkAudio: document.getElementById('chkAudio'),
+      phoneFrame: document.getElementById('phoneFrame'),
+      phoneStatusBar: document.getElementById('phoneStatusBar'),
+      phoneShieldIcon: document.getElementById('phoneShieldIcon'),
+      livePreviewFrame: document.getElementById('livePreviewFrame'),
+      splashPreviewOverlay: document.getElementById('splashPreviewOverlay'),
+      splashIconImg: document.getElementById('splashIconImg'),
+      splashAppName: document.getElementById('splashAppName'),
+      splashPkgName: document.getElementById('splashPkgName'),
+      splashVerTag: document.getElementById('splashVerTag'),
+      fileInspectorBox: document.getElementById('fileInspectorBox'),
+      selectInspectFile: document.getElementById('selectInspectFile'),
+      inspectedFileContent: document.getElementById('inspectedFileContent'),
+      guideModal: document.getElementById('guideModal'),
+      toastContainer: document.getElementById('toastContainer'),
+      inputBuyerDeviceCode: document.getElementById('inputBuyerDeviceCode'),
+      selectLicenseDuration: document.getElementById('selectLicenseDuration'),
+      generatedCodeBox: document.getElementById('generatedCodeBox'),
+      outputActivationCode: document.getElementById('outputActivationCode'),
+      verifyTestBadge: document.getElementById('verifyTestBadge')
+    };
+
+    // =========================================================================
+    // 5. TOASTS & UTILITIES
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200'
+      };
+      const div = document.createElement('div');
+      div.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl border text-xs font-bold shadow-xl ${colors[type] || colors.info}`;
+      div.textContent = message;
+      els.toastContainer.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s';
+        setTimeout(() => div.remove(), 260);
+      }, 3200);
+    }
+
+    function isValidPackageId(pkg) {
+      return /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(pkg);
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+    }
+
+    function cleanTelegramHandle(raw) {
+      return (raw || 'CortX_Team').trim().replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, '') || 'CortX_Team';
+    }
+
+    function sanitizeFilename(name) {
+      return (name || 'my-app').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '_').replace(/^_+|_+$/g, '') || 'my-app';
+    }
+
+    function copyTextToClipboard(text, successMsg = 'تم النسخ بنجاح!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg, 'success'); }
+      catch (_) { showToast('تعذر النسخ تلقائياً.', 'error'); }
+      ta.remove();
+    }
+
+    function triggerDownload(blob, filename) {
+      // If running inside an Android APK built by this studio, save directly to Android Downloads folder!
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveBase64File === 'function') {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || '');
+          const b64 = res.includes(',') ? res.split(',')[1] : res;
+          window.AndroidBridge.saveBase64File(filename, blob.type || 'application/octet-stream', b64);
+        };
+        reader.readAsDataURL(blob);
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function slugifyLatin(name) {
+      const latin = (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+      return latin.length >= 3 ? latin.slice(0, 14) : 'cortexapp';
+    }
+
+    function randomDigits(len = 6) {
+      let s = '';
+      for (let i = 0; i < len; i++) s += Math.floor(Math.random() * 10);
+      return s;
+    }
+
+    function generateUniqueIdentifiers(forceUpdate = true) {
+      const base = slugifyLatin(state.appName);
+      const num6 = randomDigits(6);
+      const num4 = num6.slice(0, 4);
+      if (forceUpdate) {
+        state.packageId = `com.cortex.${base}${num4}`;
+        els.inputPackageId.value = state.packageId;
+        const repoEl = document.getElementById('inputGhRepo');
+        if (repoEl) repoEl.value = `${base}-${num6}`;
+      }
+    }
+
+    // =========================================================================
+    // 6. ICON RENDERER
+    // =========================================================================
+    function drawIconToCanvas(canvas, size) {
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+      if (state.uploadedIconImage) {
+        const img = state.uploadedIconImage;
+        const scale = Math.max(size / img.width, size / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        return;
+      }
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, state.iconGrad1);
+      grad.addColorStop(1, state.iconGrad2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+      const gloss = ctx.createRadialGradient(size * 0.28, size * 0.22, size * 0.05, size * 0.3, size * 0.3, size * 0.85);
+      gloss.addColorStop(0, 'rgba(255,255,255,0.28)');
+      gloss.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gloss;
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const sym = (state.iconSymbol || 'A').trim() || 'A';
+      const fontSize = sym.length > 2 ? Math.round(size * 0.34) : Math.round(size * 0.50);
+      ctx.font = `800 ${fontSize}px Cairo, system-ui, sans-serif`;
+      ctx.fillText(sym, size / 2, size / 2 + size * 0.03);
+    }
+
+    function renderIconPreview() {
+      drawIconToCanvas(els.iconPreviewCanvas, 128);
+      els.splashIconImg.src = els.iconPreviewCanvas.toDataURL('image/png');
+    }
+
+    function generateIconPngBytes(size) {
+      const offscreen = document.createElement('canvas');
+      drawIconToCanvas(offscreen, size);
+      return base64ToBytes(offscreen.toDataURL('image/png').split(',')[1]);
+    }
+
+    // =========================================================================
+    // 7. HTML INSPECTOR & LOCK SCREEN TEMPLATE (USED IN APP & PREVIEW)
+    // =========================================================================
+    function analyzeHtml(code) {
+      return {
+        hasDoctype: /<!doctype\s+html/i.test(code),
+        hasViewport: /name=["']viewport["']/i.test(code),
+        hasTitle: /<title>([^<]+)<\/title>/i.test(code),
+        hasExternalCdn: /https?:\/\/(cdn\.|unpkg\.|cdnjs\.|fonts\.googleapis)/i.test(code)
+      };
+    }
+
+    function updateAuditUI() {
+      const code = state.htmlCode || '';
+      const bytes = new TextEncoder().encode(code).length;
+      const lines = code ? code.split('\n').length : 0;
+      els.statHtmlSize.textContent = bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+      els.editorLineCount.textContent = `${lines} سطر`;
+      const audit = analyzeHtml(code);
+      const chips = [
+        { ok: audit.hasDoctype, label: audit.hasDoctype ? '✓ HTML5 صالح' : '⚠ ينقص DOCTYPE' },
+        { ok: audit.hasViewport, label: audit.hasViewport ? '✓ متجاوب للموبايل' : '⚠ ينقص Viewport' },
+        { ok: audit.hasTitle, label: audit.hasTitle ? '✓ يحتوي Title' : 'ℹ بدون Title' },
+        { ok: !audit.hasExternalCdn, label: audit.hasExternalCdn ? '🌐 يحتاج إنترنت لـ CDN' : '⚡ يعمل 100% أوفلاين' }
+      ];
+      els.codeAuditChips.innerHTML = chips.map(c =>
+        `<span class="px-2.5 py-1 rounded-lg border ${c.ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-amber-500/10 border-amber-500/30 text-amber-200'}">${c.label}</span>`
+      ).join('');
+    }
+
+    function enhanceHtmlForMobile(rawCode, includePwaLinks = false) {
+      let code = (rawCode || '').trim();
+      if (!code) code = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>App</title></head><body></body></html>';
+      if (!/<!doctype/i.test(code)) code = '<!DOCTYPE html>\n' + code;
+      const metaInject = [];
+      if (!/name=["']viewport["']/i.test(code)) metaInject.push('  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />');
+      if (!/name=["']theme-color["']/i.test(code)) metaInject.push(`  <meta name="theme-color" content="${state.themeColor}" />`);
+      if (includePwaLinks) {
+        if (!/rel=["']manifest["']/i.test(code)) metaInject.push('  <link rel="manifest" href="./manifest.json" />');
+        metaInject.push('  <meta name="mobile-web-app-capable" content="yes" />');
+        metaInject.push('  <meta name="apple-mobile-web-app-capable" content="yes" />');
+        metaInject.push('  <link rel="apple-touch-icon" href="./icons/icon-192.png" />');
+      }
+      if (metaInject.length > 0) {
+        if (/<head[^>]*>/i.test(code)) code = code.replace(/<head[^>]*>/i, m => `${m}\n${metaInject.join('\n')}`);
+        else code = `<head>\n${metaInject.join('\n')}\n</head>\n` + code;
+      }
+      if (includePwaLinks && !/serviceWorker\.register/i.test(code)) {
+        const swScript = `\n<script>\nif ('serviceWorker' in navigator) {\n  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));\n}\n<\/script>\n`;
+        if (/<\/body>/i.test(code)) code = code.replace(/<\/body>/i, swScript + '</body>');
+        else code += swScript;
+      }
+      return code;
+    }
+
+    // Beautiful Arabic Lock Screen embedded inside APK (assets/lock.html) AND previewed live in Emulator
+    function buildLockScreenHtml(isPreviewMode = false) {
+      const tg = cleanTelegramHandle(state.telegramHandle);
+      const appTitle = escapeXml(state.appName || 'تطبيقي المحمي');
+      const subtitle = escapeXml(state.welcomeSubtitle || 'أرسل كود جهازك للحصول على رمز التفعيل الخاص بك');
+      const previewDevice = 'K7M9-X4P2-Q8R5';
+
+      return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تفعيل ${appTitle}</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at top, #0f2e3a 0%, ${state.bgColor} 58%, #050810 100%);
+      color: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .card {
+      width: 100%; max-width: 390px; background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 24px;
+      padding: 22px 18px; box-shadow: 0 24px 50px rgba(0,0,0,0.65); text-align: center;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #fff; }
+    .sub { margin: 0 0 16px; font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+    .dev-box {
+      background: #020617; border: 1px dashed rgba(56,189,248,0.55); border-radius: 16px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .dev-label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .dev-code {
+      font-family: ui-monospace, monospace; font-size: 19px; font-weight: 800;
+      letter-spacing: 2px; color: #34d399; direction: ltr;
+    }
+    .row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .btn {
+      flex: 1; border: 0; border-radius: 13px; padding: 11px 12px; font-size: 12.5px;
+      font-weight: 800; cursor: pointer; transition: transform .12s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-copy { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-tg {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; text-decoration: none;
+      border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 800; margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(14,165,233,0.3);
+    }
+    textarea {
+      width: 100%; border-radius: 14px; border: 1px solid #334155; background: #020617;
+      color: #a7f3d0; padding: 10px 12px; font-family: ui-monospace, monospace; font-size: 11.5px;
+      direction: ltr; text-align: left; resize: none; outline: none; margin-bottom: 10px;
+    }
+    textarea:focus { border-color: #10b981; }
+    .btn-activate {
+      width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #022c22;
+      padding: 13px; border-radius: 14px; font-size: 14px; font-weight: 900; border: 0; cursor: pointer;
+    }
+    .msg { margin-top: 10px; font-size: 12px; font-weight: 700; min-height: 18px; color: #fda4af; }
+    .msg.ok { color: #6ee7b7; }
+    .foot { margin-top: 12px; font-size: 10.5px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">🛡 نسخة أصلية محمية — تفعيل أوفلاين</div>
+    <h1>مرحباً بك في ${appTitle}</h1>
+    <p class="sub">${subtitle}</p>
+
+    <div class="dev-box">
+      <div class="dev-label">كود جهازك الفريد (12 خانة — انسخه وأرسله للإدارة)</div>
+      <div id="devCode" class="dev-code">${previewDevice}</div>
+    </div>
+
+    <div class="row">
+      <button class="btn btn-copy" onclick="doCopy()">📋 نسخ كود الجهاز</button>
+      <button class="btn btn-copy" onclick="doPaste()">📥 لصق رمز التفعيل</button>
+    </div>
+
+    <a id="tgBtn" class="btn-tg" href="https://t.me/${tg}" onclick="openTg(event)">
+      <span>✈ تواصل الآن مع @${tg} على تلغرام</span>
+    </a>
+
+    <textarea id="codeInput" rows="3" placeholder="الصق رمز التفعيل هنا (CX1....)"></textarea>
+    <button class="btn-activate" onclick="doActivate()">🔓 تفعيل التطبيق الآن</button>
+    <div id="statusMsg" class="msg"></div>
+    ${state.enableTrialMode ? `<button onclick="goBackTrial()" style="margin-top:10px;background:transparent;border:1px solid #334155;color:#94a3b8;padding:8px 14px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;width:100%;">← العودة للنسخة التجريبية المجانية</button>` : ''}
+    <div class="foot">تشفير AES-256-GCM + توقيع ECDSA • يعمل 100% بدون إنترنت</div>
+  </div>
+
+  <script>
+    const isNative = typeof window.VaultBridge !== 'undefined';
+    let currentCode = '${previewDevice}';
+    if (isNative) {
+      try { currentCode = window.VaultBridge.getDeviceCode(); } catch (_) {}
+    }
+    document.getElementById('devCode').textContent = currentCode;
+
+    function showMsg(t, ok) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = t;
+      el.className = ok ? 'msg ok' : 'msg';
+    }
+    function doCopy() {
+      if (isNative) { window.VaultBridge.copyDeviceCode(); showMsg('تم نسخ كود جهازك! أرسله الآن إلى @${tg}', true); return; }
+      showMsg('معاينة: تم نسخ ' + currentCode, true);
+    }
+    function doPaste() {
+      if (isNative) {
+        const txt = window.VaultBridge.pasteClipboard();
+        if (txt) { document.getElementById('codeInput').value = txt; showMsg('تم اللصق — اضغط تفعيل الآن', true); }
+        else showMsg('الحافظة فارغة!', false);
+        return;
+      }
+      showMsg('معاينة: زر اللصق يعمل مباشرة على هاتف أندرويد', true);
+    }
+    function openTg(e) {
+      if (isNative) { e.preventDefault(); window.VaultBridge.openTelegram(); return; }
+      ${isPreviewMode ? "e.preventDefault(); showMsg('سيفتح تطبيق تلغرام مباشرة على @' + '" + tg + "' + ' مع كود الجهاز جاهزاً!', true);" : ''}
+    }
+    function doActivate() {
+      const val = document.getElementById('codeInput').value.trim();
+      if (!val) { showMsg('الرجاء لصق رمز التفعيل أولاً.', false); return; }
+      if (isNative) {
+        showMsg('جاري التحقق الرياضي وفك التشفير...', true);
+        setTimeout(() => {
+          const res = window.VaultBridge.activate(val);
+          if (res !== 'OK') showMsg(res, false);
+        }, 60);
+      } else {
+        showMsg('هذه شاشة معاينة — جرّب التفعيل الفعلي بعد تثبيت الـ APK!', true);
+      }
+    }
+    function goBackTrial() {
+      if (isNative && typeof window.VaultBridge.openTrial === 'function') {
+        window.VaultBridge.openTrial();
+      } else {
+        showMsg('معاينة: سيعود للنسخة التجريبية المجانية.', true);
+      }
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function buildTrialWrappedHtml(isPreview = false) {
+      const baseTrial = enhanceHtmlForMobile(state.trialHtmlCode || SAMPLE_TRIAL_HTML, false);
+      const appTitle = escapeXml(state.appName || 'التطبيق');
+      const injection = `
+<!-- CX FREEMIUM UPGRADE OVERLAY & CORNER BUTTON -->
+<style>
+  #cxUpgradeCornerBtn {
+    position: fixed; bottom: 16px; left: 16px; z-index: 2147483640;
+    background: linear-gradient(135deg, #10b981, #0284c7); color: #022c22;
+    border: 2px solid rgba(255,255,255,0.28); border-radius: 999px;
+    padding: 10px 15px; font-family: system-ui, sans-serif; font-size: 12.5px; font-weight: 900;
+    box-shadow: 0 10px 25px rgba(16,185,129,0.45); cursor: pointer;
+    display: flex; align-items: center; gap: 6px; direction: rtl;
+  }
+  #cxUpgradeModal {
+    position: fixed; inset: 0; z-index: 2147483645; background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+    padding: 18px; direction: rtl; font-family: system-ui, sans-serif;
+  }
+  #cxUpgradeCard {
+    width: 100%; max-width: 340px; background: #0f172a; color: #f8fafc;
+    border: 1px solid rgba(16,185,129,0.45); border-radius: 22px; padding: 20px 18px;
+    text-align: center; box-shadow: 0 24px 50px rgba(0,0,0,0.7);
+  }
+  #cxUpgradeCard h2 { margin: 8px 0 6px; font-size: 17px; font-weight: 800; color: #fff; }
+  #cxUpgradeCard p { margin: 0 0 16px; font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+  .cx-up-yes {
+    width: 100%; padding: 12px; border: 0; border-radius: 13px; margin-bottom: 8px;
+    background: linear-gradient(135deg, #10b981, #059669); color: #022c22; font-weight: 900; font-size: 13.5px; cursor: pointer;
+  }
+  .cx-up-no {
+    width: 100%; padding: 10px; border: 1px solid #334155; border-radius: 13px;
+    background: #1e293b; color: #cbd5e1; font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+</style>
+<button id="cxUpgradeCornerBtn" type="button" onclick="cxGoUpgrade()">💎 ترقية للنسخة المدفوعة</button>
+<div id="cxUpgradeModal">
+  <div id="cxUpgradeCard">
+    <div style="font-size:28px;">💎</div>
+    <h2>هل تريد الترقية للنسخة المدفوعة؟</h2>
+    <p>أنت تستخدم حالياً النسخة التجريبية من <strong>${appTitle}</strong>. قم بالترقية الآن لفتح النسخة الكاملة المحمية وإخفاء النسخة التجريبية للأبد.</p>
+    <button class="cx-up-yes" type="button" onclick="cxGoUpgrade()">✨ نعم، الترقية والتفعيل الآن</button>
+    <button class="cx-up-no" type="button" onclick="document.getElementById('cxUpgradeModal').style.display='none'">لا، متابعة النسخة التجريبية</button>
+  </div>
+</div>
+<script>
+  function cxGoUpgrade() {
+    if (typeof window.VaultBridge !== 'undefined' && typeof window.VaultBridge.openActivation === 'function') {
+      window.VaultBridge.openActivation();
+    } else {
+      ${isPreview ? "document.getElementById('cxUpgradeModal').style.display='none'; if(window.parent){ window.parent.postMessage('CX_PREVIEW_LOCK', '*'); }" : ''}
+    }
+  }
+<\/script>
+`;
+      if (/<\/body>/i.test(baseTrial)) return baseTrial.replace(/<\/body>/i, injection + '</body>');
+      return baseTrial + injection;
+    }
+
+    // =========================================================================
+    // 8. ANDROID PROJECT GENERATOR (STANDARD MODE + PRO PROTECTED MODE)
+    // =========================================================================
+    async function buildAndroidProjectFiles(includeBinaryIconsAndEnc = true) {
+      const pkg = isValidPackageId(state.packageId) ? state.packageId : 'com.cortex.smarttasks';
+      const pkgPath = pkg.replace(/\./g, '/');
+      const appNameXml = escapeXml(state.appName || 'MyApp');
+      const vName = state.versionName || '1.0.0';
+      const vCode = Math.max(1, parseInt(state.versionCode, 10) || 1);
+      const isPro = state.protectionMode === 'protected';
+      const tgHandle = cleanTelegramHandle(state.telegramHandle);
+
+      if (!state.cryptoBundle) state.cryptoBundle = await generateMasterCryptoBundle();
+
+      const perms = [];
+      if (state.permissions.internet) perms.push('    <uses-permission android:name="android.permission.INTERNET" />');
+      if (state.permissions.camera) perms.push('    <uses-permission android:name="android.permission.CAMERA" />');
+      if (state.permissions.audio) {
+        perms.push('    <uses-permission android:name="android.permission.RECORD_AUDIO" />');
+        perms.push('    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />');
+      }
+      const orientationAttr = state.orientation !== 'unspecified'
+        ? `\n            android:screenOrientation="${state.orientation}"`
+        : '';
+
+      const androidManifest = `<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+${perms.join('\n')}
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:hardwareAccelerated="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"${orientationAttr}
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+`;
+
+      // Dedicated Anti-Screenshot Java Class
+      const screenGuardJava = `package ${pkg};
+
+import android.app.Activity;
+import android.view.WindowManager;
+
+/**
+ * ScreenGuard — يمنع لقطات الشاشة وتسجيل الشاشة ويخفي معاينة التطبيق في قائمة التطبيقات المفتوحة
+ */
+public final class ScreenGuard {
+    private ScreenGuard() {}
+
+    public static void apply(Activity activity) {
+        if (activity != null && activity.getWindow() != null) {
+            activity.getWindow().setFlags(
+                WindowManager.LayoutParams.FLAG_SECURE,
+                WindowManager.LayoutParams.FLAG_SECURE
+            );
+        }
+    }
+}
+`;
+
+      // Dedicated Offline Cryptographic Vault Class (12-char Device Code + ECDSA P-256 + 2000-round SHA-256 + AES-256-GCM)
+      const cryptoVaultJava = `package ${pkg};
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.os.Build;
+import android.provider.Settings;
+import android.util.Base64;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.PublicKey;
+import java.security.Signature;
+import java.security.spec.X509EncodedKeySpec;
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Locale;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+
+public final class CryptoVault {
+    private static final String ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private static final String PUB_KEY_B64 = "${state.cryptoBundle.pubKeySpkiB64}";
+    private static final String APP_SALT = "${state.cryptoBundle.appSalt}";
+
+    private CryptoVault() {}
+
+    @SuppressLint("HardwareIds")
+    public static String getDeviceCode(Context ctx) {
+        try {
+            String aid = Settings.Secure.getString(ctx.getContentResolver(), Settings.Secure.ANDROID_ID);
+            if (aid == null || aid.isEmpty()) aid = "FALLBACK_ID";
+            String raw = aid + "|" + Build.BRAND + "|" + Build.MODEL + "|" + Build.HARDWARE + "|" + Build.BOARD + "|" + APP_SALT;
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] h = md.digest(raw.getBytes(StandardCharsets.UTF_8));
+            for (int r = 0; r < 3; r++) {
+                h = md.digest(h);
+            }
+            StringBuilder sb = new StringBuilder(14);
+            for (int i = 0; i < 12; i++) {
+                if (i == 4 || i == 8) sb.append('-');
+                sb.append(ALPHABET.charAt((h[i] & 0xFF) % 32));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return "ERR0-0000-0000";
+        }
+    }
+
+    private static byte[] deriveWrapKey(String deviceCode, String pkg) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] h = md.digest(("CX-WRAP-V1|" + deviceCode + "|" + pkg + "|" + APP_SALT).getBytes(StandardCharsets.UTF_8));
+        for (int i = 0; i < 2000; i++) {
+            byte[] suffix = ("|" + i + "|" + deviceCode).getBytes(StandardCharsets.UTF_8);
+            byte[] comb = new byte[h.length + suffix.length];
+            System.arraycopy(h, 0, comb, 0, h.length);
+            System.arraycopy(suffix, 0, comb, h.length, suffix.length);
+            h = md.digest(comb);
+        }
+        return h;
+    }
+
+    public static String verifyAndDecryptHtml(Context ctx, String token) throws Exception {
+        if (token == null || token.trim().isEmpty()) {
+            throw new IllegalArgumentException("الرجاء إدخال رمز التفعيل.");
+        }
+        String[] parts = token.trim().split("\\\\.");
+        if (parts.length != 4 || !"CX1".equals(parts[0])) {
+            throw new IllegalArgumentException("صيغة رمز التفعيل غير صحيحة.");
+        }
+        String expiry = parts[1];
+        String wrappedB64 = parts[2];
+        String sigB64 = parts[3];
+
+        if (!"LIFETIME".equals(expiry)) {
+            String today = new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date());
+            if (today.compareTo(expiry) > 0) {
+                throw new IllegalArgumentException("انتهت صلاحية اشتراكك — تواصل معنا للتجديد.");
+            }
+        }
+
+        String deviceCode = getDeviceCode(ctx);
+        String pkg = ctx.getPackageName();
+        String signedMsg = "CX1|" + deviceCode + "|" + pkg + "|" + expiry + "|" + wrappedB64;
+
+        byte[] pubBytes = Base64.decode(PUB_KEY_B64, Base64.DEFAULT);
+        PublicKey pubKey = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(pubBytes));
+        Signature verifier = Signature.getInstance("SHA256withECDSA");
+        verifier.initVerify(pubKey);
+        verifier.update(signedMsg.getBytes(StandardCharsets.UTF_8));
+
+        byte[] sigBytes = Base64.decode(sigB64, Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING);
+        if (!verifier.verify(sigBytes)) {
+            throw new SecurityException("رمز التفعيل غير صالح أو مخصص لجهاز آخر!");
+        }
+
+        byte[] wrapped = Base64.decode(wrappedB64, Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING);
+        if (wrapped.length != 32) {
+            throw new SecurityException("مفتاح المحتوى تالف.");
+        }
+        byte[] wrapKey = deriveWrapKey(deviceCode, pkg);
+        byte[] aesKey = new byte[32];
+        for (int i = 0; i < 32; i++) {
+            aesKey[i] = (byte) (wrapped[i] ^ wrapKey[i]);
+        }
+
+        InputStream is = ctx.getAssets().open("app.enc");
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int n;
+        while ((n = is.read(buf)) != -1) bos.write(buf, 0, n);
+        is.close();
+        byte[] encAll = bos.toByteArray();
+        if (encAll.length < 28) throw new SecurityException("ملف التطبيق المشفر تالف.");
+
+        byte[] iv = Arrays.copyOfRange(encAll, 0, 12);
+        byte[] cipherBytes = Arrays.copyOfRange(encAll, 12, encAll.length);
+
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(aesKey, "AES"), new GCMParameterSpec(128, iv));
+        byte[] plainBytes = cipher.doFinal(cipherBytes);
+        return new String(plainBytes, StandardCharsets.UTF_8);
+    }
+}
+`;
+
+      const fullscreenJava = state.permissions.fullscreen
+        ? `
+        getWindow().getDecorView().setSystemUiVisibility(
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            | View.SYSTEM_UI_FLAG_FULLSCREEN
+            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+        );`
+        : `
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(Color.parseColor("${state.themeColor}"));
+        }`;
+
+      const shieldCallJava = state.antiScreenshot ? '        ScreenGuard.apply(this);\n' : '';
+      const backHandlerJava = state.permissions.smartBack
+        ? `
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }`
+        : '';
+
+      const mainActivityStandard = `package ${pkg};
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Message;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+
+public class MainActivity extends Activity {
+    private WebView webView;
+    private ValueCallback<Uri[]> fileUploadCallback;
+    private static final int FILE_CHOOSER_REQ = 1001;
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+${shieldCallJava}${fullscreenJava}
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("${state.bgColor}"));
+        setContentView(webView);
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setSupportZoom(${state.permissions.zoom ? 'true' : 'false'});
+        settings.setBuiltInZoomControls(${state.permissions.zoom ? 'true' : 'false'});
+        settings.setDisplayZoomControls(false);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url != null && (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("tg://"))) {
+                    openExternalInBrowser(url);
+                    return true;
+                }
+                return false;
+            }
+        });
+        webView.setDownloadListener((url, ua, cd, mime, len) -> {
+            if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) openExternalInBrowser(url);
+        });
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                WebView.HitTestResult hit = view.getHitTestResult();
+                String url = hit != null ? hit.getExtra() : null;
+                if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                    openExternalInBrowser(url);
+                }
+                return false;
+            }
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
+                if (fileUploadCallback != null) fileUploadCallback.onReceiveValue(null);
+                fileUploadCallback = filePathCallback;
+                try {
+                    startActivityForResult(fileChooserParams.createIntent(), FILE_CHOOSER_REQ);
+                } catch (Exception e) {
+                    Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
+                    fallback.addCategory(Intent.CATEGORY_OPENABLE);
+                    fallback.setType("*/*");
+                    startActivityForResult(Intent.createChooser(fallback, "اختر ملفاً"), FILE_CHOOSER_REQ);
+                }
+                return true;
+            }
+        });
+        webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+        webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void openExternalInBrowser(String url) {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "تعذر فتح الرابط في المتصفح", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private class AndroidBridge {
+        @JavascriptInterface
+        public String saveBase64File(String filename, String mimeType, String base64Data) {
+            try {
+                byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                String safeName = (filename == null || filename.trim().isEmpty())
+                    ? "download.bin"
+                    : filename.replaceAll("[^a-zA-Z0-9._\\-\\u0600-\\u06FF]", "_");
+                String mime = (mimeType == null || mimeType.isEmpty()) ? "application/octet-stream" : mimeType;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, safeName);
+                    cv.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                    ContentResolver resolver = getContentResolver();
+                    Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri != null) {
+                        try (OutputStream os = resolver.openOutputStream(uri)) {
+                            if (os != null) os.write(bytes);
+                        }
+                    }
+                } else {
+                    File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dir == null) dir = getFilesDir();
+                    if (!dir.exists()) dir.mkdirs();
+                    File out = new File(dir, safeName);
+                    try (FileOutputStream fos = new FileOutputStream(out)) {
+                        fos.write(bytes);
+                    }
+                }
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "تم حفظ الملف في التنزيلات: " + safeName, Toast.LENGTH_LONG).show());
+                return "OK";
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "تعذر الحفظ: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                return "ERR";
+            }
+        }
+
+        @JavascriptInterface
+        public void openInChrome(String url) {
+            if (url != null && !url.isEmpty()) openExternalInBrowser(url);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == FILE_CHOOSER_REQ) {
+            if (fileUploadCallback != null) {
+                Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+                if (results == null && resultCode == RESULT_OK && data != null && data.getData() != null) {
+                    results = new Uri[]{ data.getData() };
+                }
+                fileUploadCallback.onReceiveValue(results);
+                fileUploadCallback = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+${backHandlerJava}
+}
+`;
+
+      const hasTrialFlag = state.enableTrialMode ? 'true' : 'false';
+      const mainActivityProtected = `package ${pkg};
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Message;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+
+public class MainActivity extends Activity {
+    private WebView webView;
+    private ValueCallback<Uri[]> fileUploadCallback;
+    private static final int FILE_CHOOSER_REQ = 1001;
+    private static final String PREF_NAME = "cx_vault_store";
+    private static final String PREF_KEY = "cx_license_token";
+    private static final String TG_HANDLE = "${tgHandle}";
+    private static final boolean HAS_TRIAL = ${hasTrialFlag};
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+${shieldCallJava}${fullscreenJava}
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("${state.bgColor}"));
+        setContentView(webView);
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setSupportZoom(${state.permissions.zoom ? 'true' : 'false'});
+        settings.setBuiltInZoomControls(${state.permissions.zoom ? 'true' : 'false'});
+        settings.setDisplayZoomControls(false);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url != null && (url.startsWith("https://t.me/") || url.startsWith("tg://") || url.startsWith("http://") || url.startsWith("https://"))) {
+                    if (!url.startsWith("https://app.local/")) {
+                        openExternalInBrowser(url);
+                        return true;
+                    }
+                }
+                return false;
+            }
+        });
+        webView.setDownloadListener((url, ua, cd, mime, len) -> {
+            if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) openExternalInBrowser(url);
+        });
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                WebView.HitTestResult hit = view.getHitTestResult();
+                String url = hit != null ? hit.getExtra() : null;
+                if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                    openExternalInBrowser(url);
+                }
+                return false;
+            }
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
+                if (fileUploadCallback != null) fileUploadCallback.onReceiveValue(null);
+                fileUploadCallback = filePathCallback;
+                try {
+                    startActivityForResult(fileChooserParams.createIntent(), FILE_CHOOSER_REQ);
+                } catch (Exception e) {
+                    Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
+                    fallback.addCategory(Intent.CATEGORY_OPENABLE);
+                    fallback.setType("*/*");
+                    startActivityForResult(Intent.createChooser(fallback, "اختر ملفاً"), FILE_CHOOSER_REQ);
+                }
+                return true;
+            }
+        });
+        webView.addJavascriptInterface(new VaultBridge(), "VaultBridge");
+        webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+
+        // 1. Check saved verified license -> decrypt app.enc directly in RAM (Trial NEVER shown again!)
+        SharedPreferences prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
+        String savedToken = prefs.getString(PREF_KEY, null);
+        if (savedToken != null) {
+            try {
+                String decryptedHtml = CryptoVault.verifyAndDecryptHtml(this, savedToken);
+                webView.loadDataWithBaseURL("https://app.local/", decryptedHtml, "text/html", "UTF-8", null);
+                return;
+            } catch (Exception ignored) {}
+        }
+
+        // 2. Unpaid user: show Trial (with Upgrade prompt + corner button) if enabled, else direct Lock Screen
+        if (HAS_TRIAL) {
+            webView.loadUrl("file:///android_asset/trial.html");
+        } else {
+            webView.loadUrl("file:///android_asset/lock.html");
+        }
+    }
+
+    private void openExternalInBrowser(String url) {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "تعذر فتح الرابط في المتصفح", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private class AndroidBridge {
+        @JavascriptInterface
+        public String saveBase64File(String filename, String mimeType, String base64Data) {
+            try {
+                byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                String safeName = (filename == null || filename.trim().isEmpty())
+                    ? "download.bin"
+                    : filename.replaceAll("[^a-zA-Z0-9._\\-\\u0600-\\u06FF]", "_");
+                String mime = (mimeType == null || mimeType.isEmpty()) ? "application/octet-stream" : mimeType;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, safeName);
+                    cv.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                    ContentResolver resolver = getContentResolver();
+                    Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri != null) {
+                        try (OutputStream os = resolver.openOutputStream(uri)) {
+                            if (os != null) os.write(bytes);
+                        }
+                    }
+                } else {
+                    File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dir == null) dir = getFilesDir();
+                    if (!dir.exists()) dir.mkdirs();
+                    File out = new File(dir, safeName);
+                    try (FileOutputStream fos = new FileOutputStream(out)) {
+                        fos.write(bytes);
+                    }
+                }
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "تم حفظ الملف في التنزيلات: " + safeName, Toast.LENGTH_LONG).show());
+                return "OK";
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "تعذر الحفظ: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                return "ERR";
+            }
+        }
+
+        @JavascriptInterface
+        public void openInChrome(String url) {
+            if (url != null && !url.isEmpty()) openExternalInBrowser(url);
+        }
+    }
+
+    private class VaultBridge {
+        @JavascriptInterface
+        public String getDeviceCode() {
+            return CryptoVault.getDeviceCode(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void copyDeviceCode() {
+            String code = CryptoVault.getDeviceCode(MainActivity.this);
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("DeviceCode", code));
+            runOnUiThread(() -> Toast.makeText(MainActivity.this, "تم نسخ كود الجهاز: " + code, Toast.LENGTH_SHORT).show());
+        }
+
+        @JavascriptInterface
+        public String pasteClipboard() {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
+                CharSequence cs = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);
+                return cs != null ? cs.toString() : "";
+            }
+            return "";
+        }
+
+        @JavascriptInterface
+        public void openTelegram() {
+            String code = CryptoVault.getDeviceCode(MainActivity.this);
+            String msg = Uri.encode("مرحباً، أرغب بتفعيل تطبيق " + getString(R.string.app_name) + "\\nكود جهازي: " + code);
+            openExternalInBrowser("https://t.me/" + TG_HANDLE + "?text=" + msg);
+        }
+
+        @JavascriptInterface
+        public void openActivation() {
+            runOnUiThread(() -> webView.loadUrl("file:///android_asset/lock.html"));
+        }
+
+        @JavascriptInterface
+        public void openTrial() {
+            if (HAS_TRIAL) {
+                runOnUiThread(() -> webView.loadUrl("file:///android_asset/trial.html"));
+            }
+        }
+
+        @JavascriptInterface
+        public String activate(String code) {
+            try {
+                String decryptedHtml = CryptoVault.verifyAndDecryptHtml(MainActivity.this, code);
+                getSharedPreferences(PREF_NAME, MODE_PRIVATE).edit().putString(PREF_KEY, code.trim()).apply();
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "تم التفعيل بنجاح! مرحباً بالنسخة الكاملة 🎉", Toast.LENGTH_SHORT).show();
+                    webView.loadDataWithBaseURL("https://app.local/", decryptedHtml, "text/html", "UTF-8", null);
+                });
+                return "OK";
+            } catch (Exception e) {
+                return e.getMessage() != null ? e.getMessage() : "رمز التفعيل غير صالح.";
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == FILE_CHOOSER_REQ) {
+            if (fileUploadCallback != null) {
+                Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+                if (results == null && resultCode == RESULT_OK && data != null && data.getData() != null) {
+                    results = new Uri[]{ data.getData() };
+                }
+                fileUploadCallback.onReceiveValue(results);
+                fileUploadCallback = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+${backHandlerJava}
+}
+`;
+
+      const appBuildGradle = `plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace '${pkg}'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "${pkg}"
+        minSdk 23
+        targetSdk 34
+        versionCode ${vCode}
+        versionName "${vName}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}
+`;
+
+      const rootBuildGradle = `plugins {\n    id 'com.android.application' version '8.2.2' apply false\n}\n`;
+      const settingsGradle = `pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n}\ndependencyResolutionManagement {\n    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n    repositories {\n        google()\n        mavenCentral()\n    }\n}\nrootProject.name = "${sanitizeFilename(state.appName)}"\ninclude ':app'\n`;
+      const gradleProperties = `org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nandroid.nonTransitiveRClass=true\n`;
+      const stringsXml = `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">${appNameXml}</string>\n</resources>\n`;
+      const stylesXml = `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">\n        <item name="android:statusBarColor">${state.themeColor}</item>\n        <item name="android:windowBackground">${state.bgColor}</item>\n    </style>\n</resources>\n`;
+
+      const apkFileSlug = sanitizeFilename(state.appName) + '-v' + vName + '.apk';
+      const githubWorkflow = `name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Build Installable Signed Debug APK
+        run: gradle assembleDebug
+
+      - name: Prepare Direct APK File
+        run: cp app/build/outputs/apk/debug/app-debug.apk ./${apkFileSlug}
+
+      - name: Save APK to apk-output branch for Direct API Download
+        run: |
+          mkdir -p /tmp/apk_out
+          cp ./${apkFileSlug} /tmp/apk_out/app.apk
+          cd /tmp/apk_out
+          git init
+          git config user.name "HTML-to-APK-Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -b apk-output
+          git add app.apk
+          git commit -m "APK Build #\${{ github.run_number }}"
+          git push -f "https://x-access-token:\${{ secrets.GITHUB_TOKEN }}@github.com/\${{ github.repository }}.git" apk-output
+
+      - name: Publish Direct Downloadable APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-\${{ github.run_number }}
+          name: "${state.appName} v${vName} (Build #\${{ github.run_number }})"
+          files: |
+            ./${apkFileSlug}
+`;
+
+      const files = [
+        { path: '.github/workflows/build-apk.yml', data: githubWorkflow },
+        { path: 'settings.gradle', data: settingsGradle },
+        { path: 'build.gradle', data: rootBuildGradle },
+        { path: 'gradle.properties', data: gradleProperties },
+        { path: 'app/build.gradle', data: appBuildGradle },
+        { path: 'app/proguard-rules.pro', data: '# ProGuard\n' },
+        { path: 'app/src/main/AndroidManifest.xml', data: androidManifest },
+        { path: `app/src/main/java/${pkgPath}/MainActivity.java`, data: isPro ? mainActivityProtected : mainActivityStandard },
+        { path: 'app/src/main/res/values/strings.xml', data: stringsXml },
+        { path: 'app/src/main/res/values/styles.xml', data: stylesXml }
+      ];
+
+      if (state.antiScreenshot) {
+        files.push({ path: `app/src/main/java/${pkgPath}/ScreenGuard.java`, data: screenGuardJava });
+      }
+
+      const enhancedHtml = enhanceHtmlForMobile(state.htmlCode, false);
+      if (isPro) {
+        files.push({ path: `app/src/main/java/${pkgPath}/CryptoVault.java`, data: cryptoVaultJava });
+        files.push({ path: 'app/src/main/assets/lock.html', data: buildLockScreenHtml(false) });
+        if (state.enableTrialMode) {
+          files.push({ path: 'app/src/main/assets/trial.html', data: buildTrialWrappedHtml(false) });
+        }
+        if (includeBinaryIconsAndEnc) {
+          const encBytes = await encryptHtmlAesGcm(enhancedHtml, state.cryptoBundle.aesKeyB64);
+          files.push({ path: 'app/src/main/assets/app.enc', data: encBytes });
+        } else {
+          files.push({ path: 'app/src/main/assets/app.enc (Binary AES-256-GCM)', data: '/* Binary AES-256-GCM encrypted payload generated at build time — zero plaintext HTML inside APK! */' });
+        }
+      } else {
+        files.push({ path: 'app/src/main/assets/index.html', data: enhancedHtml });
+      }
+
+      if (includeBinaryIconsAndEnc) {
+        const mipmaps = [
+          { path: 'app/src/main/res/mipmap-mdpi/ic_launcher.png', size: 48 },
+          { path: 'app/src/main/res/mipmap-hdpi/ic_launcher.png', size: 72 },
+          { path: 'app/src/main/res/mipmap-xhdpi/ic_launcher.png', size: 96 },
+          { path: 'app/src/main/res/mipmap-xxhdpi/ic_launcher.png', size: 144 },
+          { path: 'app/src/main/res/mipmap-xxxhdpi/ic_launcher.png', size: 192 }
+        ];
+        for (const m of mipmaps) files.push({ path: m.path, data: generateIconPngBytes(m.size) });
+      }
+      return files;
+    }
+
+    // =========================================================================
+    // 9. STANDALONE PRIVATE KEYGEN HTML EXPORTER (FOR SELLER'S PHONE/PC)
+    // =========================================================================
+    function buildStandaloneKeygenHtml() {
+      const bundleJson = JSON.stringify({
+        appName: state.appName,
+        packageId: state.packageId,
+        telegramHandle: cleanTelegramHandle(state.telegramHandle),
+        ...state.cryptoBundle
+      });
+      return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ديكودر تفعيل ${escapeXml(state.appName)} (سري خاص بالإدارة)</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: #070b14; color: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .box { width: 100%; max-width: 440px; background: #111827; border: 1px solid #334155; border-radius: 22px; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+    .tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; background: rgba(251,191,36,0.18); color: #fcd34d; margin-bottom: 8px; }
+    h1 { margin: 0 0 4px; font-size: 18px; }
+    p { margin: 0 0 14px; font-size: 12px; color: #94a3b8; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #334155; background: #020617; color: #34d399; font-family: ui-monospace, monospace; font-size: 13px; margin-bottom: 12px; outline: none; }
+    select { font-family: system-ui, sans-serif; color: #fff; }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; margin-bottom: 8px; }
+    .btn-main { background: linear-gradient(135deg, #10b981, #06b6d4); color: #022c22; }
+    .btn-copy { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    #msg { text-align: center; font-size: 12px; font-weight: 700; color: #6ee7b7; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="tag">🔒 أداة إدارة سرية — تعمل 100% أوفلاين</div>
+    <h1>ديكودر تفعيل: ${escapeXml(state.appName)}</h1>
+    <p>الحزمة: <code style="color:#38bdf8">${escapeXml(state.packageId)}</code> • بصمة المفتاح: <code style="color:#fcd34d">${state.cryptoBundle.fingerprint}</code></p>
+    <label>كود جهاز المشترك (12 خانة):</label>
+    <input id="dev" placeholder="XXXX-XXXX-XXXX" />
+    <label>مدة الاشتراك:</label>
+    <select id="dur">
+      <option value="LIFETIME">مفتوح مدى الحياة (LIFETIME)</option>
+      <option value="30">30 يوماً</option>
+      <option value="90">90 يوماً</option>
+      <option value="180">180 يوماً</option>
+      <option value="365">سنة كاملة (365 يوماً)</option>
+    </select>
+    <button class="btn-main" onclick="gen()">🔑 توليد رمز التفعيل الخاص بالجهاز</button>
+    <textarea id="out" rows="4" readonly placeholder="سيظهر رمز التفعيل هنا..."></textarea>
+    <button class="btn-copy" onclick="copyOut()">📋 نسخ الرمز لإرساله على تلغرام</button>
+    <div id="msg"></div>
+  </div>
+  <script>
+    const K = ${bundleJson};
+    const b64ToBytes = s => { const b = atob(s.replace(/\\s+/g,'')); const u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
+    const bytesToB64Url = u => { let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/g,''); };
+    function p1363ToDer(sig) {
+      const enc = p => { let i=0; while(i<p.length-1&&p[i]===0)i++; let a=Array.from(p.slice(i)); if(a[0]&0x80)a.unshift(0); return [2,a.length,...a]; };
+      const body = [...enc(sig.slice(0,32)), ...enc(sig.slice(32,64))];
+      return new Uint8Array([0x30, body.length, ...body]);
+    }
+    async function gen() {
+      const raw = document.getElementById('dev').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if (raw.length !== 12) { document.getElementById('msg').textContent = 'أدخل كود جهاز صحيح من 12 خانة!'; return; }
+      const code = raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8,12);
+      const d = document.getElementById('dur').value;
+      let exp = 'LIFETIME';
+      if (d !== 'LIFETIME') {
+        const dt = new Date(Date.now() + parseInt(d,10)*86400000);
+        exp = dt.getFullYear().toString() + String(dt.getMonth()+1).padStart(2,'0') + String(dt.getDate()).padStart(2,'0');
+      }
+      const enc = new TextEncoder();
+      let h = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('CX-WRAP-V1|'+code+'|'+K.packageId+'|'+K.appSalt)));
+      for (let i=0; i<2000; i++) {
+        const suf = enc.encode('|'+i+'|'+code);
+        const c = new Uint8Array(h.length+suf.length); c.set(h,0); c.set(suf,h.length);
+        h = new Uint8Array(await crypto.subtle.digest('SHA-256', c));
+      }
+      const aes = b64ToBytes(K.aesKeyB64);
+      const wrap = new Uint8Array(32); for(let i=0;i<32;i++) wrap[i]=aes[i]^h[i];
+      const wrapStr = bytesToB64Url(wrap);
+      const msg = 'CX1|'+code+'|'+K.packageId+'|'+exp+'|'+wrapStr;
+      const pk = await crypto.subtle.importKey('pkcs8', b64ToBytes(K.privKeyPkcs8B64), {name:'ECDSA',namedCurve:'P-256'}, false, ['sign']);
+      const rawSig = new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'}, pk, enc.encode(msg)));
+      const token = 'CX1.'+exp+'.'+wrapStr+'.'+bytesToB64Url(p1363ToDer(rawSig));
+      document.getElementById('out').value = token;
+      document.getElementById('msg').textContent = 'تم التوليد بنجاح للجهاز ' + code + '!';
+    }
+    function copyOut() {
+      const v = document.getElementById('out').value; if(!v) return;
+      navigator.clipboard ? navigator.clipboard.writeText(v).then(()=>document.getElementById('msg').textContent='تم النسخ!') : null;
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    // =========================================================================
+    // 10. EXPORTS (ANDROID ZIP, PWA ZIP, SINGLE HTML)
+    // =========================================================================
+    async function exportAndroidZip() {
+      if (!state.htmlCode.trim()) { showToast('أدخل كود HTML أولاً.', 'error'); return; }
+      if (!isValidPackageId(state.packageId)) { showToast('معرّف الحزمة غير صالح.', 'error'); switchTab('settings'); return; }
+      const files = await buildAndroidProjectFiles(true);
+      files.push({ path: 'playstore-icon-512.png', data: generateIconPngBytes(512) });
+      const zipBlob = ZipBuilder.createZip(files);
+      triggerDownload(zipBlob, `${sanitizeFilename(state.appName)}-android-apk-project.zip`);
+      showToast(`تم تنزيل مشروع Android (${files.length} ملفاً)!`, 'success');
+    }
+
+    function exportPwaZip() {
+      if (!state.htmlCode.trim()) { showToast('أدخل كود HTML أولاً.', 'error'); return; }
+      const manifest = {
+        name: state.appName || 'My Web App',
+        short_name: (state.appName || 'MyApp').slice(0, 14),
+        start_url: './index.html',
+        display: state.permissions.fullscreen ? 'fullscreen' : 'standalone',
+        background_color: state.bgColor,
+        theme_color: state.themeColor,
+        orientation: state.orientation === 'unspecified' ? 'any' : state.orientation,
+        icons: [
+          { src: './icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: './icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const swJs = `const CACHE_NAME = '${sanitizeFilename(state.packageId)}-v${state.versionCode}';\nconst ASSETS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];\nself.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))); });\n`;
+      const files = [
+        { path: 'index.html', data: enhanceHtmlForMobile(state.htmlCode, true) },
+        { path: 'manifest.json', data: JSON.stringify(manifest, null, 2) },
+        { path: 'sw.js', data: swJs },
+        { path: 'icons/icon-192.png', data: generateIconPngBytes(192) },
+        { path: 'icons/icon-512.png', data: generateIconPngBytes(512) }
+      ];
+      triggerDownload(ZipBuilder.createZip(files), `${sanitizeFilename(state.appName)}-pwa-package.zip`);
+      showToast('تم تنزيل حزمة PWA بنجاح!', 'success');
+    }
+
+    function exportSingleMobileHtml() {
+      if (!state.htmlCode.trim()) { showToast('أدخل كود HTML أولاً.', 'error'); return; }
+      const blob = new Blob([enhanceHtmlForMobile(state.htmlCode, false)], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, `${sanitizeFilename(state.appName)}-mobile.html`);
+      showToast('تم تنزيل ملف HTML المحسّن للموبايل!', 'success');
+    }
+
+    // =========================================================================
+    // 11. DIRECT CLOUD APK BUILDER (GITHUB REST API + NO-VPN BLOB DOWNLOAD)
+    // =========================================================================
+    const cloudEls = {
+      token: document.getElementById('inputGhToken'),
+      repo: document.getElementById('inputGhRepo'),
+      isPublic: document.getElementById('chkGhPublic'),
+      saveToken: document.getElementById('chkSaveToken'),
+      btnToggleVis: document.getElementById('btnToggleTokenVis'),
+      btnBuild: document.getElementById('btnBuildDirectApk'),
+      btnCancel: document.getElementById('btnCancelCloudBuild'),
+      statusBox: document.getElementById('cloudBuildStatusBox'),
+      phase: document.getElementById('cloudBuildPhase'),
+      percent: document.getElementById('cloudBuildPercent'),
+      bar: document.getElementById('cloudBuildBar'),
+      log: document.getElementById('cloudBuildLog'),
+      resultBox: document.getElementById('cloudApkResultBox'),
+      btnSaveBlob: document.getElementById('btnSaveDirectApkBlob'),
+      linkApk: document.getElementById('linkDirectApkDownload'),
+      linkRun: document.getElementById('linkViewActionsRun')
+    };
+
+    let cloudPollTimer = null;
+    let lastDownloadedApkBlob = null;
+    let lastDownloadedApkName = 'app.apk';
+
+    try {
+      const savedToken = localStorage.getItem('html2apk_gh_token');
+      if (savedToken) { cloudEls.token.value = savedToken; cloudEls.saveToken.checked = true; }
+    } catch (_) {}
+
+    cloudEls.btnToggleVis.addEventListener('click', () => {
+      const isPass = cloudEls.token.type === 'password';
+      cloudEls.token.type = isPass ? 'text' : 'password';
+      cloudEls.btnToggleVis.textContent = isPass ? 'إخفاء' : 'إظهار';
+    });
+
+    cloudEls.btnSaveBlob.addEventListener('click', () => {
+      if (lastDownloadedApkBlob) {
+        triggerDownload(lastDownloadedApkBlob, lastDownloadedApkName);
+        showToast('بدأ تنزيل ملف .apk مباشرة!', 'success');
+      }
+    });
+
+    function appendCloudLog(msg) {
+      const line = document.createElement('div');
+      line.textContent = `[${new Date().toLocaleTimeString('en-US', { hour12: false })}] ${msg}`;
+      cloudEls.log.appendChild(line);
+      cloudEls.log.scrollTop = cloudEls.log.scrollHeight;
+    }
+
+    function setCloudProgress(pct, phaseText) {
+      cloudEls.percent.textContent = `${pct}%`;
+      cloudEls.bar.style.width = `${pct}%`;
+      cloudEls.phase.textContent = phaseText;
+    }
+
+    function stopCloudPolling() {
+      if (cloudPollTimer) { clearInterval(cloudPollTimer); cloudPollTimer = null; }
+      cloudEls.btnCancel.classList.add('hidden');
+      cloudEls.btnBuild.disabled = false;
+      cloudEls.btnBuild.classList.remove('opacity-60');
+    }
+
+    cloudEls.btnCancel.addEventListener('click', () => {
+      stopCloudPolling();
+      appendCloudLog('تم إيقاف المتابعة.');
+    });
+
+    async function ghFetch(endpoint, token, options = {}) {
+      const res = await fetch(`https://api.github.com${endpoint}`, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `GitHub API Error (${res.status})`);
+      return data;
+    }
+
+    async function runDirectCloudApkBuild() {
+      if (!state.htmlCode.trim()) { showToast('أدخل كود HTML أولاً.', 'error'); switchTab('code'); return; }
+      if (!isValidPackageId(state.packageId)) { showToast('معرّف الحزمة غير صالح.', 'error'); switchTab('settings'); return; }
+      const token = cloudEls.token.value.trim();
+      if (!token) { showToast('أدخل GitHub Token أولاً.', 'error'); cloudEls.token.focus(); return; }
+      const repoName = (cloudEls.repo.value.trim() || 'my-html-apk-app').replace(/[^a-zA-Z0-9._-]/g, '-');
+      cloudEls.repo.value = repoName;
+
+      try {
+        if (cloudEls.saveToken.checked) localStorage.setItem('html2apk_gh_token', token);
+        else localStorage.removeItem('html2apk_gh_token');
+      } catch (_) {}
+
+      stopCloudPolling();
+      cloudEls.statusBox.classList.remove('hidden');
+      cloudEls.resultBox.classList.add('hidden');
+      cloudEls.log.innerHTML = '';
+      cloudEls.btnBuild.disabled = true;
+      cloudEls.btnBuild.classList.add('opacity-60');
+      cloudEls.btnCancel.classList.remove('hidden');
+
+      try {
+        setCloudProgress(10, '1/4 التحقق من حساب GitHub...');
+        const user = await ghFetch('/user', token);
+        const owner = user.login;
+        appendCloudLog(`متصل بحساب @${owner} — الوضع: ${state.protectionMode === 'protected' ? 'حماية AES-256 + ECDSA' : 'عادي'}`);
+
+        let repoExists = true, defaultBranch = 'main';
+        try {
+          const r = await ghFetch(`/repos/${owner}/${repoName}`, token);
+          defaultBranch = r.default_branch || 'main';
+        } catch (_) { repoExists = false; }
+
+        if (!repoExists) {
+          setCloudProgress(18, '1/4 إنشاء مستودع جديد...');
+          const created = await ghFetch('/user/repos', token, {
+            method: 'POST',
+            body: JSON.stringify({ name: repoName, private: !cloudEls.isPublic.checked, auto_init: true })
+          });
+          defaultBranch = created.default_branch || 'main';
+          await new Promise(r => setTimeout(r, 1800));
+        }
+
+        setCloudProgress(25, '2/4 تشفير المحتوى وتجهيز ملفات أندرويد...');
+        const projectFiles = await buildAndroidProjectFiles(true);
+        const enc = new TextEncoder();
+        const allFiles = projectFiles.map(f => ({
+          path: f.path,
+          bytes: (f.data instanceof Uint8Array) ? f.data : enc.encode(String(f.data))
+        }));
+
+        const refData = await ghFetch(`/repos/${owner}/${repoName}/git/ref/heads/${defaultBranch}`, token);
+        const latestCommitSha = refData.object.sha;
+        const commitData = await ghFetch(`/repos/${owner}/${repoName}/git/commits/${latestCommitSha}`, token);
+        const baseTreeSha = commitData.tree.sha;
+
+        const treeItems = [];
+        for (let i = 0; i < allFiles.length; i++) {
+          const f = allFiles[i];
+          const blob = await ghFetch(`/repos/${owner}/${repoName}/git/blobs`, token, {
+            method: 'POST',
+            body: JSON.stringify({ content: bytesToBase64(f.bytes), encoding: 'base64' })
+          });
+          treeItems.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+          setCloudProgress(25 + Math.round(((i + 1) / allFiles.length) * 28), `2/4 رفع الملفات (${i + 1}/${allFiles.length})...`);
+        }
+
+        const newTree = await ghFetch(`/repos/${owner}/${repoName}/git/trees`, token, {
+          method: 'POST',
+          body: JSON.stringify({ tree: treeItems })
+        });
+        const newCommit = await ghFetch(`/repos/${owner}/${repoName}/git/commits`, token, {
+          method: 'POST',
+          body: JSON.stringify({ message: `Build APK: ${state.appName} v${state.versionName}`, tree: newTree.sha, parents: [latestCommitSha] })
+        });
+        await ghFetch(`/repos/${owner}/${repoName}/git/refs/heads/${defaultBranch}`, token, {
+          method: 'PATCH',
+          body: JSON.stringify({ sha: newCommit.sha, force: true })
+        });
+
+        appendCloudLog('تم الرفع بنجاح! بدء مترجم Android SDK السحابي...');
+        setCloudProgress(58, '3/4 جاري ترجمة وتوقيع ملف .apk...');
+
+        let attempts = 0;
+        cloudPollTimer = setInterval(async () => {
+          attempts++;
+          try {
+            const runs = await ghFetch(`/repos/${owner}/${repoName}/actions/runs?per_page=5`, token);
+            const run = (runs.workflow_runs || []).find(r => r.head_sha === newCommit.sha) || (runs.workflow_runs || [])[0];
+            if (!run) return;
+            cloudEls.linkRun.href = run.html_url;
+            const prog = Math.min(92, 60 + attempts * 2);
+            if (run.status !== 'completed') {
+              setCloudProgress(prog, run.status === 'queued' ? '3/4 في طابور البناء السحابي...' : '3/4 جاري ترجمة Gradle وبناء APK...');
+              return;
+            }
+            stopCloudPolling();
+            if (run.conclusion === 'success') {
+              setCloudProgress(96, '4/4 جاري سحب ملف .apk مباشرة عبر API (بدون VPN)...');
+              lastDownloadedApkBlob = null;
+              lastDownloadedApkName = `${sanitizeFilename(state.appName)}-v${state.versionName}.apk`;
+              cloudEls.btnSaveBlob.classList.add('hidden');
+              try {
+                const meta = await ghFetch(`/repos/${owner}/${repoName}/contents/app.apk?ref=apk-output`, token);
+                let b64Content = meta.content;
+                if (!b64Content && meta.sha) {
+                  const blobData = await ghFetch(`/repos/${owner}/${repoName}/git/blobs/${meta.sha}`, token);
+                  b64Content = blobData.content;
+                }
+                if (b64Content) {
+                  const apkBytes = base64ToBytes(b64Content);
+                  lastDownloadedApkBlob = new Blob([apkBytes], { type: 'application/vnd.android.package-archive' });
+                  cloudEls.btnSaveBlob.textContent = `⬇ تنزيل ${lastDownloadedApkName} مباشرة (${(apkBytes.length / 1024).toFixed(0)} KB)`;
+                  cloudEls.btnSaveBlob.classList.remove('hidden');
+                  triggerDownload(lastDownloadedApkBlob, lastDownloadedApkName);
+                  appendCloudLog(`تم تنزيل ${lastDownloadedApkName} مباشرة بنجاح!`);
+                }
+              } catch (e) { appendCloudLog(`ملاحظة السحب المباشر: ${e.message}`); }
+
+              try {
+                const rel = await ghFetch(`/repos/${owner}/${repoName}/releases/latest`, token);
+                const apkAsset = (rel.assets || []).find(a => a.name.endsWith('.apk'));
+                cloudEls.linkApk.href = (apkAsset && apkAsset.browser_download_url) ? apkAsset.browser_download_url : run.html_url;
+              } catch (_) { cloudEls.linkApk.href = run.html_url; }
+
+              setCloudProgress(100, '4/4 اكتمل البناء! ملف .apk جاهز للتثبيت 🎉');
+              cloudEls.resultBox.classList.remove('hidden');
+              showToast('تم بناء وتنزيل ملف .apk بنجاح! لا تنسَ حفظ الديكودر.', 'success');
+            } else {
+              setCloudProgress(100, `فشل البناء (${run.conclusion})`);
+              appendCloudLog(`فشل البناء: ${run.conclusion}`);
+              cloudEls.linkApk.href = run.html_url;
+              cloudEls.resultBox.classList.remove('hidden');
+              showToast('حدث خطأ أثناء البناء السحابي.', 'error');
+            }
+            if (attempts >= 45) stopCloudPolling();
+          } catch (pollErr) { appendCloudLog(`تنبيه: ${pollErr.message}`); }
+        }, 6000);
+      } catch (err) {
+        stopCloudPolling();
+        setCloudProgress(0, 'تعذر إكمال البناء السحابي');
+        appendCloudLog(`خطأ: ${err.message}`);
+        showToast(`خطأ: ${err.message}`, 'error');
+      }
+    }
+
+    cloudEls.btnBuild.addEventListener('click', runDirectCloudApkBuild);
+
+    // =========================================================================
+    // 12. UI SYNC, TABS, PREVIEW & DECODER EVENTS
+    // =========================================================================
+    let previewTimer = null;
+    function refreshPreviewFrame() {
+      if (state.previewMode === 'lock') {
+        els.livePreviewFrame.srcdoc = buildLockScreenHtml(true);
+      } else if (state.previewMode === 'trial') {
+        els.livePreviewFrame.srcdoc = buildTrialWrappedHtml(true);
+      } else {
+        els.livePreviewFrame.srcdoc = state.htmlCode || '<div style="font-family:sans-serif;text-align:center;padding:40px;color:#64748b;">لا يوجد كود HTML للمعاينة بعد</div>';
+      }
+    }
+
+    function schedulePreviewUpdate() {
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(refreshPreviewFrame, 200);
+    }
+
+    function syncAllUI() {
+      const isPro = state.protectionMode === 'protected';
+      els.btnModeStandard.classList.toggle('mode-card-active', !isPro);
+      els.btnModeProtected.classList.toggle('mode-card-active', isPro);
+      els.proProtectionConfigBox.classList.toggle('hidden', !isPro);
+      els.editorAssetLabel.textContent = isPro ? 'assets/app.enc (AES-256-GCM Encrypted)' : 'assets/index.html (Plaintext)';
+      els.phoneShieldIcon.classList.toggle('hidden', !state.antiScreenshot);
+
+      if (isPro) {
+        els.statProtectionBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35 font-bold';
+        els.statProtectionBadge.textContent = '🛡 وضع الحماية القصوى (AES-256 + ECDSA)';
+      } else {
+        els.statProtectionBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold';
+        els.statProtectionBadge.textContent = 'وضع عادي (بدون تشفير)';
+      }
+
+      els.statPackageId.textContent = state.packageId;
+      const validPkg = isValidPackageId(state.packageId);
+      els.pkgErrorMsg.classList.toggle('hidden', validPkg);
+      els.statPkgBadge.className = validPkg
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold';
+      els.statPkgBadge.textContent = validPkg ? '✓ جاهز للبناء' : '⚠ راجع Package ID';
+
+      els.themeColorHex.textContent = state.themeColor;
+      els.bgColorHex.textContent = state.bgColor;
+      els.phoneStatusBar.style.backgroundColor = state.themeColor;
+      els.splashPreviewOverlay.style.backgroundColor = state.bgColor;
+      els.splashAppName.textContent = state.appName || 'تطبيقي';
+      els.splashPkgName.textContent = state.packageId;
+      els.splashVerTag.textContent = `v${state.versionName} (${state.versionCode})`;
+      els.decoderTgHandle.textContent = '@' + cleanTelegramHandle(state.telegramHandle);
+
+      if (state.cryptoBundle) {
+        els.keyFingerprintLabel.textContent = state.cryptoBundle.fingerprint;
+        els.decoderKeyFingerprint.textContent = `بصمة المفتاح: ${state.cryptoBundle.fingerprint}`;
+      }
+
+      renderIconPreview();
+      updateAuditUI();
+      if (state.previewMode === 'lock') refreshPreviewFrame();
+      if (!els.fileInspectorBox.classList.contains('hidden')) refreshFileInspector();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('tab-inactive', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `panel-${tabName}`);
+      });
+    }
+
+    async function refreshFileInspector() {
+      const files = await buildAndroidProjectFiles(false);
+      const prev = els.selectInspectFile.value;
+      els.selectInspectFile.innerHTML = files.map(f => `<option value="${f.path}">${f.path}</option>`).join('');
+      if (prev && files.some(f => f.path === prev)) els.selectInspectFile.value = prev;
+      const chosen = files.find(f => f.path === els.selectInspectFile.value) || files[0];
+      els.inspectedFileContent.textContent = chosen ? String(chosen.data) : '';
+    }
+
+    // Event bindings
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    els.btnModeStandard.addEventListener('click', () => { state.protectionMode = 'standard'; syncAllUI(); showToast('تم اختيار المود 1: تطبيق عادي بدون تشفير.', 'info'); });
+    els.btnModeProtected.addEventListener('click', () => { state.protectionMode = 'protected'; syncAllUI(); showToast('تم تفعيل المود 2: الحماية الأوفلاين القصوى + AES-256!', 'success'); });
+    els.chkAntiScreenshot.addEventListener('change', e => { state.antiScreenshot = e.target.checked; syncAllUI(); });
+    els.inputTelegramUser.addEventListener('input', e => { state.telegramHandle = e.target.value; syncAllUI(); });
+    els.inputWelcomeSubtitle.addEventListener('input', e => { state.welcomeSubtitle = e.target.value; syncAllUI(); });
+    document.getElementById('btnPreviewLockNow').addEventListener('click', () => setPreviewMode('lock'));
+    document.getElementById('btnGoToDecoderFromExport').addEventListener('click', () => switchTab('decoder'));
+
+    document.getElementById('btnRegenerateKeys').addEventListener('click', async () => {
+      state.cryptoBundle = await generateMasterCryptoBundle();
+      syncAllUI();
+      showToast(`تم توليد مفاتيح ECDSA + AES-256 جديدة (${state.cryptoBundle.fingerprint})!`, 'success');
+    });
+
+    // Decoder tab events
+    document.getElementById('btnDownloadStandaloneKeygen').addEventListener('click', () => {
+      if (!state.cryptoBundle) return;
+      const blob = new Blob([buildStandaloneKeygenHtml()], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, `keygen-${sanitizeFilename(state.appName)}-${state.cryptoBundle.fingerprint}.html`);
+      showToast('تم تحميل أداة الديكودر المستقلة — احتفظ بها سراً على جهازك!', 'success');
+    });
+
+    document.getElementById('btnExportKeyJson').addEventListener('click', () => {
+      if (!state.cryptoBundle) return;
+      const payload = JSON.stringify({ appName: state.appName, packageId: state.packageId, telegramHandle: state.telegramHandle, ...state.cryptoBundle }, null, 2);
+      triggerDownload(new Blob([payload], { type: 'application/json' }), `secret-key-${sanitizeFilename(state.appName)}.json`);
+      showToast('تم حفظ ملف المفاتيح السرية بنجاح!', 'success');
+    });
+
+    document.getElementById('fileImportKeyJson').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const obj = JSON.parse(String(r.result));
+          if (!obj.pubKeySpkiB64 || !obj.privKeyPkcs8B64 || !obj.aesKeyB64 || !obj.appSalt) throw new Error('ملف غير صالح');
+          state.cryptoBundle = { pubKeySpkiB64: obj.pubKeySpkiB64, privKeyPkcs8B64: obj.privKeyPkcs8B64, aesKeyB64: obj.aesKeyB64, appSalt: obj.appSalt, fingerprint: obj.fingerprint || 'IMPORTED' };
+          if (obj.packageId) { state.packageId = obj.packageId; els.inputPackageId.value = obj.packageId; }
+          if (obj.appName) { state.appName = obj.appName; els.inputAppName.value = obj.appName; }
+          syncAllUI();
+          showToast('تم استيراد ملف المفاتيح السرية بنجاح!', 'success');
+        } catch (_) { showToast('ملف المفاتيح غير صالح.', 'error'); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnGenerateActivationCode').addEventListener('click', async () => {
+      if (!state.cryptoBundle) return;
+      const raw = els.inputBuyerDeviceCode.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (raw.length !== 12) { showToast('يجب أن يتكون كود جهاز المشترك من 12 خانة (أحرف وأرقام).', 'error'); return; }
+      const dur = els.selectLicenseDuration.value;
+      let expiryStr = 'LIFETIME';
+      if (dur !== 'LIFETIME') {
+        const dt = new Date(Date.now() + parseInt(dur, 10) * 86400000);
+        expiryStr = dt.getFullYear().toString() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0');
+      }
+      const res = await signActivationToken(raw, expiryStr, state.packageId, state.cryptoBundle);
+      els.inputBuyerDeviceCode.value = res.formattedCode;
+      els.outputActivationCode.value = res.token;
+      els.generatedCodeBox.classList.remove('hidden');
+      els.verifyTestBadge.textContent = `تم التوليد والتوقيع للجهاز ${res.formattedCode} (${expiryStr})`;
+      showToast('تم توليد رمز التفعيل الخاص بهذا الجهاز فقط!', 'success');
+    });
+
+    document.getElementById('btnVerifyActivationTest').addEventListener('click', async () => {
+      const token = els.outputActivationCode.value.trim();
+      const dev = els.inputBuyerDeviceCode.value.trim();
+      if (!token) { showToast('ولّد رمز تفعيل أولاً للاختبار.', 'info'); return; }
+      const check = await verifyActivationTokenJs(token, dev, state.packageId, state.cryptoBundle);
+      els.verifyTestBadge.textContent = (check.ok ? '✅ ' : '❌ ') + check.reason;
+      showToast(check.reason, check.ok ? 'success' : 'error');
+    });
+
+    document.getElementById('btnCopyActivationCode').addEventListener('click', () => {
+      const val = els.outputActivationCode.value.trim();
+      if (val) copyTextToClipboard(val, 'تم نسخ رمز التفعيل!');
+    });
+
+    document.getElementById('btnCopyTelegramReply').addEventListener('click', () => {
+      const val = els.outputActivationCode.value.trim();
+      const dev = els.inputBuyerDeviceCode.value.trim();
+      if (!val) return;
+      const msg = `أهلاً بك في ${state.appName} 🎉\nإليك رمز التفعيل الخاص بجهازك (${dev}):\n\n${val}\n\nانسخ الرمز بالكامل والصقه داخل التطبيق ثم اضغط «تفعيل التطبيق الآن».`;
+      copyTextToClipboard(msg, 'تم نسخ رسالة الرد الجاهزة لتلغرام!');
+    });
+
+    // HTML Editor & Settings events
+    els.htmlCodeInput.addEventListener('input', e => { state.htmlCode = e.target.value; updateAuditUI(); schedulePreviewUpdate(); });
+    document.getElementById('fileHtmlUpload').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.htmlCode = String(reader.result || '');
+        els.htmlCodeInput.value = state.htmlCode;
+        const m = state.htmlCode.match(/<title>([^<]+)<\/title>/i);
+        if (m && m[1].trim()) { state.appName = m[1].trim().slice(0, 32); els.inputAppName.value = state.appName; }
+        syncAllUI(); schedulePreviewUpdate(); showToast(`تم تحميل: ${file.name}`, 'success');
+      };
+      reader.readAsText(file); e.target.value = '';
+    });
+    document.getElementById('btnLoadSample').addEventListener('click', () => { state.htmlCode = SAMPLE_HTML; els.htmlCodeInput.value = SAMPLE_HTML; syncAllUI(); schedulePreviewUpdate(); });
+    document.getElementById('btnClearHtml').addEventListener('click', () => { state.htmlCode = ''; els.htmlCodeInput.value = ''; syncAllUI(); schedulePreviewUpdate(); });
+    document.getElementById('btnApplyMobileFix').addEventListener('click', () => { state.htmlCode = enhanceHtmlForMobile(state.htmlCode, false); els.htmlCodeInput.value = state.htmlCode; syncAllUI(); schedulePreviewUpdate(); showToast('تم حقن وسوم الموبايل!', 'success'); });
+
+    els.inputAppName.addEventListener('input', e => { state.appName = e.target.value; generateUniqueIdentifiers(true); syncAllUI(); });
+    els.inputPackageId.addEventListener('input', e => { state.packageId = e.target.value.trim(); syncAllUI(); });
+    els.inputVersionName.addEventListener('input', e => { state.versionName = e.target.value.trim() || '1.0.0'; syncAllUI(); });
+    els.inputVersionCode.addEventListener('input', e => { state.versionCode = Math.max(1, parseInt(e.target.value, 10) || 1); syncAllUI(); });
+    els.inputThemeColor.addEventListener('input', e => { state.themeColor = e.target.value; syncAllUI(); });
+    els.inputBgColor.addEventListener('input', e => { state.bgColor = e.target.value; syncAllUI(); });
+    els.selectOrientation.addEventListener('change', e => { state.orientation = e.target.value; syncAllUI(); });
+
+    els.inputIconSymbol.addEventListener('input', e => { state.iconSymbol = e.target.value; state.uploadedIconImage = null; els.iconSourceLabel.textContent = 'المصدر: مولّد الأيقونة المدمج'; renderIconPreview(); });
+    els.inputIconGrad1.addEventListener('input', e => { state.iconGrad1 = e.target.value; state.uploadedIconImage = null; renderIconPreview(); });
+    els.inputIconGrad2.addEventListener('input', e => { state.iconGrad2 = e.target.value; state.uploadedIconImage = null; renderIconPreview(); });
+    document.getElementById('fileIconUpload').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { const img = new Image(); img.onload = () => { state.uploadedIconImage = img; els.iconSourceLabel.textContent = `المصدر: ${f.name}`; renderIconPreview(); showToast('تم تحديث الأيقونة!', 'success'); }; img.src = r.result; };
+      r.readAsDataURL(f); e.target.value = '';
+    });
+    document.getElementById('btnResetIcon').addEventListener('click', () => { state.uploadedIconImage = null; els.iconSourceLabel.textContent = 'المصدر: مولّد الأيقونة المدمج'; renderIconPreview(); });
+
+    els.chkInternet.addEventListener('change', e => { state.permissions.internet = e.target.checked; syncAllUI(); });
+    els.chkFullscreen.addEventListener('change', e => { state.permissions.fullscreen = e.target.checked; syncAllUI(); });
+    els.chkSmartBack.addEventListener('change', e => { state.permissions.smartBack = e.target.checked; syncAllUI(); });
+    els.chkZoom.addEventListener('change', e => { state.permissions.zoom = e.target.checked; syncAllUI(); });
+    els.chkCamera.addEventListener('change', e => { state.permissions.camera = e.target.checked; syncAllUI(); });
+    els.chkAudio.addEventListener('change', e => { state.permissions.audio = e.target.checked; syncAllUI(); });
+
+    document.getElementById('btnQuickExportApk').addEventListener('click', exportAndroidZip);
+    document.getElementById('btnDownloadAndroidZip').addEventListener('click', exportAndroidZip);
+    document.getElementById('btnDownloadPwaZip').addEventListener('click', exportPwaZip);
+    document.getElementById('btnDownloadSingleHtml').addEventListener('click', exportSingleMobileHtml);
+
+    document.getElementById('btnInspectAndroidFiles').addEventListener('click', () => {
+      els.fileInspectorBox.classList.toggle('hidden');
+      if (!els.fileInspectorBox.classList.contains('hidden')) refreshFileInspector();
+    });
+    els.selectInspectFile.addEventListener('change', refreshFileInspector);
+    document.getElementById('btnCopyInspectedFile').addEventListener('click', () => copyTextToClipboard(els.inspectedFileContent.textContent, 'تم نسخ الكود!'));
+
+    // Emulator controls
+    const btnAppMode = document.getElementById('btnPreviewAppMode');
+    const btnLockMode = document.getElementById('btnPreviewLockMode');
+    const btnTrialMode = document.getElementById('btnPreviewTrialMode');
+    const btnSplashMode = document.getElementById('btnPreviewSplashMode');
+    function setPreviewMode(mode) {
+      state.previewMode = mode;
+      els.splashPreviewOverlay.classList.toggle('hidden', mode !== 'splash');
+      const activeCls = 'px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold cursor-pointer';
+      const inactiveCls = 'px-2 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold cursor-pointer';
+      btnAppMode.className = mode === 'app' ? activeCls : inactiveCls;
+      btnLockMode.className = mode === 'lock' ? 'px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold cursor-pointer' : 'px-2 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 text-[11px] font-bold cursor-pointer';
+      btnTrialMode.className = mode === 'trial' ? 'px-2 py-1 rounded-lg bg-indigo-500/25 text-indigo-200 border border-indigo-400/50 text-[11px] font-bold cursor-pointer' : 'px-2 py-1 rounded-lg bg-slate-800 text-indigo-300 border border-slate-700 text-[11px] font-bold cursor-pointer';
+      btnSplashMode.className = mode === 'splash' ? activeCls : inactiveCls;
+      if (mode !== 'splash') refreshPreviewFrame();
+    }
+    btnAppMode.addEventListener('click', () => setPreviewMode('app'));
+    btnLockMode.addEventListener('click', () => setPreviewMode('lock'));
+    btnTrialMode.addEventListener('click', () => setPreviewMode('trial'));
+    btnSplashMode.addEventListener('click', () => setPreviewMode('splash'));
+    window.addEventListener('message', (e) => {
+      if (e.data === 'CX_PREVIEW_LOCK') setPreviewMode('lock');
+    });
+
+    // Trial mode controls
+    els.chkEnableTrialMode.addEventListener('change', e => {
+      state.enableTrialMode = e.target.checked;
+      els.trialEditorContainer.classList.toggle('hidden', !state.enableTrialMode);
+      els.btnPreviewTrialNow.classList.toggle('hidden', !state.enableTrialMode);
+      if (state.enableTrialMode) {
+        if (!els.trialHtmlCodeInput.value.trim()) els.trialHtmlCodeInput.value = state.trialHtmlCode;
+        setPreviewMode('trial');
+        showToast('تم تفعيل وضع النسخة التجريبية + الترقية للنسخة المشفرة!', 'success');
+      } else {
+        setPreviewMode('lock');
+        showToast('تم إيقاف النسخة التجريبية — سيظهر قفل التفعيل مباشرة.', 'info');
+      }
+      syncAllUI();
+    });
+    els.btnPreviewTrialNow.addEventListener('click', () => setPreviewMode('trial'));
+    els.trialHtmlCodeInput.addEventListener('input', e => {
+      state.trialHtmlCode = e.target.value;
+      if (state.previewMode === 'trial') schedulePreviewUpdate();
+    });
+    document.getElementById('fileTrialHtmlUpload').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        state.trialHtmlCode = String(r.result || '');
+        els.trialHtmlCodeInput.value = state.trialHtmlCode;
+        if (state.previewMode === 'trial') refreshPreviewFrame();
+        showToast(`تم تحميل ملف النسخة التجريبية: ${f.name}`, 'success');
+      };
+      r.readAsText(f); e.target.value = '';
+    });
+    document.getElementById('btnLoadSampleTrial').addEventListener('click', () => {
+      state.trialHtmlCode = SAMPLE_TRIAL_HTML;
+      els.trialHtmlCodeInput.value = SAMPLE_TRIAL_HTML;
+      if (state.previewMode === 'trial') refreshPreviewFrame();
+    });
+    document.getElementById('btnClearTrialHtml').addEventListener('click', () => {
+      state.trialHtmlCode = '';
+      els.trialHtmlCodeInput.value = '';
+      if (state.previewMode === 'trial') refreshPreviewFrame();
+    });
+
+    // Auto-unique Package ID & Repo Name buttons
+    document.getElementById('btnAutoUniqueIds').addEventListener('click', () => {
+      generateUniqueIdentifiers(true);
+      syncAllUI();
+      showToast(`تم توليد Package ID ومستودع جديدين: ${state.packageId}`, 'success');
+    });
+    document.getElementById('btnRandomizeRepo').addEventListener('click', () => {
+      const repoEl = document.getElementById('inputGhRepo');
+      repoEl.value = `${slugifyLatin(state.appName)}-${randomDigits(6)}`;
+      showToast(`اسم مستودع جديد: ${repoEl.value}`, 'info');
+    });
+    document.getElementById('btnToggleRotate').addEventListener('click', () => {
+      state.isLandscapePreview = !state.isLandscapePreview;
+      els.phoneFrame.classList.toggle('phone-portrait', !state.isLandscapePreview);
+      els.phoneFrame.classList.toggle('phone-landscape', state.isLandscapePreview);
+    });
+    document.getElementById('btnReloadPreview').addEventListener('click', () => { refreshPreviewFrame(); showToast('تم تحديث المعاينة.', 'info'); });
+    document.getElementById('phoneNavBack').addEventListener('click', refreshPreviewFrame);
+    document.getElementById('phoneNavHome').addEventListener('click', () => setPreviewMode('splash'));
+    document.getElementById('phoneNavRecent').addEventListener('click', () => setPreviewMode('app'));
+
+    document.getElementById('btnShowGuideModal').addEventListener('click', () => els.guideModal.classList.remove('hidden'));
+    document.getElementById('btnCloseGuide').addEventListener('click', () => els.guideModal.classList.add('hidden'));
+    document.getElementById('btnCloseGuideFooter').addEventListener('click', () => els.guideModal.classList.add('hidden'));
+    els.guideModal.addEventListener('click', e => { if (e.target === els.guideModal) els.guideModal.classList.add('hidden'); });
+
+    // =========================================================================
+    // 13. INITIALIZE
+    // =========================================================================
+    els.htmlCodeInput.value = state.htmlCode;
+    els.trialHtmlCodeInput.value = state.trialHtmlCode;
+    els.inputAppName.value = state.appName;
+    generateUniqueIdentifiers(true);
+    syncAllUI();
+    setPreviewMode('lock'); // Open on Lock Screen preview so user immediately sees the @CortX_Team screen!
+    (async () => {
+      try {
+        state.cryptoBundle = await generateMasterCryptoBundle();
+        syncAllUI();
+      } catch (e) {
+        console.warn('Crypto init:', e);
+      }
+    })();
+  </script>
+</body>
+</html>
